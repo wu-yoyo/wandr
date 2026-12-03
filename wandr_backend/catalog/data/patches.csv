@@ -1,0 +1,101 @@
+code,name,series,difficulty,target_count,rule_type,secret,requirements
+ithaca_first_weekend,First Weekend in Ithaca,greater-ithaca,easy,3,visit_count,False,"{""regions"": [""greater-ithaca""]}"
+ithaca_local,Starting to Feel Local,greater-ithaca,medium,10,visit_count,False,"{""regions"": [""greater-ithaca""]}"
+ithaca_gorge_quad,Gorge-ous Quartet,greater-ithaca,medium,4,destination_set,False,Taughannock Falls State Park; Ithaca Falls; Buttermilk Falls State Park; Robert H. Treman State Park
+ithaca_falling_for_it,Falling for Ithaca,greater-ithaca,easy,3,destination_set,False,Lucifer Falls; Ithaca Falls; Triphammer Falls (Ithaca)
+ithaca_campus_classics,Campus Classics,greater-ithaca,medium,4,destination_set,False,Uris Library; McGraw Tower; Cornell University; Sage Chapel
+ithaca_cornell_deep_dive,Big Red Wanderer,greater-ithaca,medium,7,destination_set,False,Uris Library; McGraw Tower; Beebe Lake (Ithaca); Cornell Botanic Gardens; Andrew Dickson White House; Cornell University; Sage Chapel
+ithaca_curious_minds,Curious Minds,greater-ithaca,easy,3,destination_set,False,Herbert F. Johnson Museum of Art; Museum of the Earth; Sciencenter
+ithaca_gardens_and_birds,Leaves & Feathers,greater-ithaca,easy,2,destination_set,False,Cornell Lab of Ornithology; Cornell Botanic Gardens
+ithaca_lake_break,Take a Lake Break,greater-ithaca,easy,3,destination_set,False,Allan H. Treman State Marine Park; Cayuga Nature Center; Stewart Park
+ithaca_curtain_call,Ithaca Curtain Call,greater-ithaca,easy,2,destination_set,False,Hangar Theatre; State Theatre
+ithaca_downtown_day,Downtown Day Out,greater-ithaca,easy,2,destination_set,False,Ithaca Commons; Sciencenter
+ithaca_two_campuses,Two-Campus Tour,greater-ithaca,easy,2,destination_set,False,Ithaca College; Cornell University
+ithaca_state_park_sampler,Ithaca State Park Sampler,greater-ithaca,medium,4,destination_set,False,Taughannock Falls State Park; Buttermilk Falls State Park; Allan H. Treman State Marine Park; Robert H. Treman State Park
+ithaca_museum_duo,A Little More Curious,greater-ithaca,easy,2,visit_count,False,"{""regions"": [""greater-ithaca""], ""subtypes"": [""museum""]}"
+ithaca_green_six,Six Shades of Green,greater-ithaca,medium,6,visit_count,False,"{""regions"": [""greater-ithaca""], ""subtypes"": [""urban_park"", ""state_park"", ""forest"", ""garden"", ""nature_reserve""]}"
+ithaca_forest_bather,Forest Bather,greater-ithaca,easy,3,visit_count,False,"{""regions"": [""greater-ithaca""], ""subtypes"": [""forest""]}"
+ithaca_lake_to_garden,Lake to Garden,greater-ithaca,easy,2,destination_set,False,Beebe Lake (Ithaca); Cornell Botanic Gardens
+ithaca_waterfall_duo,Follow the Water,greater-ithaca,easy,2,visit_count,False,"{""regions"": [""greater-ithaca""], ""subtypes"": [""waterfall""]}"
+ithaca_twenty,"Ithaca, Twenty Ways",greater-ithaca,hard,20,visit_count,False,"{""regions"": [""greater-ithaca""]}"
+ithaca_grand_tour,The Ithaca Collection,greater-ithaca,hard,25,destination_set,False,Uris Library; McGraw Tower; Lucifer Falls; Taughannock Falls State Park; Ithaca Falls; Buttermilk Falls State Park; Cornell Lab of Ornithology; Cascadilla Creek (Ithaca); Beebe Lake (Ithaca); Ithaca College; Cornell Botanic Gardens; Allan H. Treman State Marine Park; Andrew Dickson White House; Cornell University; Cayuga Nature Center; Hangar Theatre; Herbert F. Johnson Museum of Art; Ithaca Commons; Museum of the Earth; Robert H. Treman State Park; Sage Chapel; Sciencenter; State Theatre; Stewart Park; Triphammer Falls (Ithaca)
+nyc_first_bite,First Bite of the Big Apple,nyc,easy,3,visit_count,False,"{""regions"": [""nyc""]}"
+nyc_ten_stories,Ten New York Stories,nyc,medium,10,visit_count,False,"{""regions"": [""nyc""]}"
+nyc_city_regular,City Regular,nyc,hard,25,visit_count,False,"{""regions"": [""nyc""]}"
+nyc_five_borough_sampler,Five-Borough Sampler,nyc,medium,5,destination_set,False,Metropolitan Museum of Art; Brooklyn Museum; Unisphere; Bronx Zoo; Sailors' Snug Harbor
+nyc_skyline_trio,Skyline Trio,nyc,easy,3,destination_set,False,One World Trade Center; Chrysler Building; Empire State Building
+nyc_postcard,New York Postcards,nyc,medium,5,destination_set,False,Times Square; Grand Central Terminal; Brooklyn Bridge; Central Park; Statue of Liberty
+nyc_museum_mile,A Mile of Art,nyc,medium,4,destination_set,False,"El Museo del Barrio; Cooper Hewitt, Smithsonian Design Museum; Metropolitan Museum of Art; Solomon R. Guggenheim Museum"
+nyc_modern_art,Modern State of Mind,nyc,easy,3,destination_set,False,Museum of Modern Art; Solomon R. Guggenheim Museum; Whitney Museum of American Art
+nyc_local_stories,The City's Stories,nyc,easy,3,destination_set,False,New York Transit Museum; Museum of the Moving Image; Tenement Museum
+nyc_green_escapes,Green Escapes,nyc,medium,5,destination_set,False,Prospect Park; Central Park; High Line; Washington Square Park; Bryant Park
+nyc_east_river_bridges,Across the East River,nyc,easy,3,destination_set,False,Brooklyn Bridge; Manhattan Bridge; Williamsburg Bridge
+nyc_botanic_trio,Botanic Boroughs,nyc,easy,3,destination_set,False,Brooklyn Botanic Garden; New York Botanical Garden; Queens Botanical Garden
+nyc_island_hopper,New York Island Hopper,nyc,easy,3,destination_set,False,Governors Island; Ellis Island; Roosevelt Island
+nyc_stage_door,Stage Door New York,nyc,easy,3,destination_set,False,Carnegie Hall; Apollo Theater; Radio City Music Hall
+nyc_sacred_spaces,Quiet in the City,nyc,easy,3,destination_set,False,St. Patrick's Cathedral; Cathedral of St. John the Divine; Trinity Church
+nyc_places_of_memory,Places of Memory,nyc,easy,3,destination_set,False,National September 11 Memorial & Museum; Stonewall National Monument; African Burial Ground National Monument
+nyc_queens_day,A Queens Kind of Day,nyc,easy,3,destination_set,False,Gantry Plaza State Park; Museum of the Moving Image; Unisphere
+nyc_brooklyn_day,Brooklyn in Bloom,nyc,easy,3,destination_set,False,Prospect Park; Brooklyn Botanic Garden; Brooklyn Museum
+nyc_bronx_day,Bronx Green Day,nyc,easy,3,destination_set,False,Pelham Bay Park; New York Botanical Garden; Bronx Zoo
+nyc_unexpected_museums,Beyond the Art Museum,nyc,easy,3,destination_set,False,"New York Transit Museum; Museum of the Moving Image; Intrepid Sea, Air & Space Museum"
+california_first_five,California Dreaming,california,medium,5,visit_count,False,"{""regions"": [""california""]}"
+california_twenty_five,Golden State Regular,california,hard,25,visit_count,False,"{""regions"": [""california""]}"
+california_fifty,Golden State of Mind,california,epic,50,visit_count,False,"{""regions"": [""california""]}"
+california_national_nine,California's National Nine,california,medium,9,destination_set,False,Lassen Volcanic National Park; Sequoia National Park; Pinnacles National Park; Yosemite National Park; Death Valley National Park; Channel Islands National Park; Redwood National and State Parks; Joshua Tree National Park; Kings Canyon National Park
+california_redwood_route,Among Giants,california,medium,4,destination_set,False,Muir Woods National Monument; Jedediah Smith Redwoods State Park; Humboldt Redwoods State Park; Redwood National and State Parks
+california_sf_icons,San Francisco Postcards,california,medium,5,destination_set,False,Coit Tower; Alcatraz Island; San Francisco Ferry Building; Golden Gate Bridge; Palace of Fine Arts
+california_sf_museums,Curious in San Francisco,california,medium,4,destination_set,False,M. H. de Young Memorial Museum; Exploratorium; San Francisco Museum of Modern Art; California Academy of Sciences
+california_sf_gardens,Golden Gate Greens,california,easy,3,destination_set,False,Japanese Tea Garden; San Francisco Botanical Garden; Golden Gate Park
+california_la_icons,"Los Angeles, On Location",california,medium,4,destination_set,False,Hollywood Sign; Griffith Observatory; Santa Monica Pier; Hollywood Walk of Fame
+california_la_art,Art Under the Sun,california,medium,4,destination_set,False,Los Angeles County Museum of Art; The Broad; Getty Villa; Getty Center
+california_la_curiosity,LA Curiosity Cabinet,california,easy,3,destination_set,False,California Science Center; La Brea Tar Pits; Natural History Museum of Los Angeles County
+california_san_diego,San Diego Starter Pack,california,easy,3,destination_set,False,USS Midway Museum; Balboa Park; San Diego Zoo
+california_aquariums,Pacific Blue,california,easy,3,destination_set,False,Birch Aquarium; Monterey Bay Aquarium; Aquarium of the Pacific
+california_big_sur,"Big Sur, Big Views",california,easy,3,destination_set,False,Julia Pfeiffer Burns State Park; Bixby Creek Bridge; McWay Falls
+california_coastal_parks,Coast With the Most,california,easy,3,destination_set,False,Crystal Cove State Park; Point Lobos State Natural Reserve; Leo Carrillo State Park
+california_history,California Chapters,california,easy,3,destination_set,False,California State Capitol; Mission Santa Barbara; Hearst Castle
+california_desert,Desert Detour,california,easy,3,destination_set,False,Death Valley National Park; Anza-Borrego Desert State Park; Joshua Tree National Park
+california_big_trees,Big Tree Energy,california,easy,3,destination_set,False,Sequoia National Park; Calaveras Big Trees State Park; Kings Canyon National Park
+california_silicon_valley,Silicon Valley Side Quest,california,easy,3,destination_set,False,Stanford University; Winchester Mystery House; Computer History Museum
+california_theme_parks,California Play Days,california,easy,3,destination_set,False,Knott's Berry Farm; Universal Studios Hollywood; Disneyland
+journey_1,First Footstep,milestones,easy,1,visit_count,False,{}
+journey_5,Getting Out There,milestones,medium,5,visit_count,False,{}
+journey_10,"Ten Places, Ten Stories",milestones,medium,10,visit_count,False,{}
+journey_25,Wander Habit,milestones,hard,25,visit_count,False,{}
+journey_50,A World of Memories,milestones,epic,50,visit_count,False,{}
+journey_100,The Hundred Club,milestones,epic,100,visit_count,False,{}
+cities_3,City Collector · 3,milestones,easy,3,visit_count,False,"{""categories"": [""city""]}"
+cities_10,City Collector · 10,milestones,medium,10,visit_count,False,"{""categories"": [""city""]}"
+cities_25,City Collector · 25,milestones,hard,25,visit_count,False,"{""categories"": [""city""]}"
+countries_3,Passport Chapters · 3,world,easy,3,distinct_countries,False,{}
+countries_5,Passport Chapters · 5,world,medium,5,distinct_countries,False,{}
+countries_10,Passport Chapters · 10,world,medium,10,distinct_countries,False,{}
+countries_25,Passport Chapters · 25,world,hard,25,distinct_countries,False,{}
+continents_3,Continental Drift · 3,world,easy,3,distinct_continents,False,{}
+continents_6,Continental Drift · 6,world,medium,6,distinct_continents,False,{}
+theme_museum_5,Museum Mood,themes,medium,5,visit_count,False,"{""subtypes"": [""museum""]}"
+theme_museum_10,Museum Marathon,themes,medium,10,visit_count,False,"{""subtypes"": [""museum""]}"
+theme_garden_5,Growing Places,themes,medium,5,visit_count,False,"{""subtypes"": [""garden""]}"
+theme_bridge_5,Bridge the Gap,themes,medium,5,visit_count,False,"{""subtypes"": [""bridge""]}"
+theme_national_park_5,Park Passport,themes,medium,5,visit_count,False,"{""subtypes"": [""national_park""]}"
+alphabet_a,Around the World in A,alphabet,hard,11,country_set,False,Afghanistan; Albania; Algeria; Andorra; Angola; Antigua and Barbuda; Argentina; Armenia; Australia; Austria; Azerbaijan
+alphabet_b,Around the World in B,alphabet,hard,17,country_set,False,Bahamas; Bahrain; Bangladesh; Barbados; Belarus; Belgium; Belize; Benin; Bhutan; Bolivia; Bosnia and Herzegovina; Botswana; Brazil; Brunei; Bulgaria; Burkina Faso; Burundi
+alphabet_c,Around the World in C,alphabet,hard,15,country_set,False,Cabo Verde; Cambodia; Cameroon; Canada; Central African Republic; Chad; Chile; China; Colombia; Comoros; Costa Rica; Croatia; Cuba; Cyprus; Czechia
+alphabet_d,Around the World in D,alphabet,medium,5,country_set,False,Denmark; Djibouti; Dominica; Dominican Republic; Democratic Republic of the Congo
+alphabet_e,Around the World in E,alphabet,medium,8,country_set,False,Ecuador; Egypt; El Salvador; Equatorial Guinea; Eritrea; Estonia; Eswatini; Ethiopia
+alphabet_f,Around the World in F,alphabet,easy,3,country_set,False,Fiji; Finland; France
+alphabet_g,Around the World in G,alphabet,hard,11,country_set,False,Gabon; Gambia; Georgia; Germany; Ghana; Greece; Grenada; Guatemala; Guinea; Guinea-Bissau; Guyana
+alphabet_i,Around the World in I,alphabet,medium,9,country_set,False,Iceland; India; Indonesia; Iran; Iraq; Ireland; Israel; Italy; Ivory Coast
+alphabet_j,Around the World in J,alphabet,easy,3,country_set,False,Jamaica; Japan; Jordan
+alphabet_p,Around the World in P,alphabet,medium,10,country_set,False,Pakistan; Palau; Panama; Papua New Guinea; Paraguay; Peru; Philippines; Poland; Portugal; Palestinian Territory
+world_new_seven,Seven Modern Wonders,world-collections,medium,7,destination_set,False,Colosseum; Great Wall of China; Petra; Chichen Itza; Machu Picchu; Christ the Redeemer; Taj Mahal
+world_paris,Paris Postcards,world-collections,medium,5,destination_set,False,Louvre Museum; Musée d'Orsay; Eiffel Tower; Notre-Dame de Paris; Arc de Triomphe
+world_london,London Calling,world-collections,medium,5,destination_set,False,Big Ben; Westminster Abbey; Tower of London; British Museum; Tower Bridge
+world_kyoto,Kyoto in Three Stops,world-collections,easy,3,destination_set,False,Kiyomizu-dera; Kinkaku-ji Temple; Fushimi Inari-taisha
+world_ancient,Echoes of the Ancient World,world-collections,medium,5,destination_set,False,Colosseum; Acropolis of Athens; Great Pyramid of Giza; Angkor Wat; Petra
+secret_booked,Booked & Busy,secret,easy,2,destination_set,True,Uris Library; New York Public Library Main Branch
+secret_screen_trip,A Change of Scene,secret,easy,3,destination_set,True,Universal Studios Hollywood; Hollywood Sign; Museum of the Moving Image
+secret_coast_to_coast,Coast to Coast,secret,easy,2,destination_set,True,Brooklyn Bridge; Golden Gate Bridge
+secret_green_thumb,Green Thumb,secret,easy,3,visit_count,True,"{""subtypes"": [""garden""]}"
+secret_water_music,Water Music,secret,easy,3,visit_count,True,"{""subtypes"": [""waterfall""]}"

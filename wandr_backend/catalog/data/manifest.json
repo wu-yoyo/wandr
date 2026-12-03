@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-12-03T15:18:57.504684+00:00",
+  "destination_count": 11992,
+  "city_count": 10431,
+  "curated_landmarks": 333,
+  "regional_source_pois": 1228,
+  "poi_count": 1561,
+  "regions": {
+    "greater-ithaca": 60,
+    "nyc": 161,
+    "california": 1615
+  },
+  "excluded_pending_review": 6,
+  "deduplicated": 84,
+  "sha256": "8b36817865925d4ea8791f3a1eaf0992a627035699d9f65c7edc7c056605987b",
+  "failures": [],
+  "popularity_note": "City population and Wikimedia sitelinks are discovery proxies, not visitor counts. Unranked regional records are not represented as popular or manually verified.",
+  "sources": [
+    {
+      "name": "GeoNames cities15000 and US dump",
+      "url": "https://download.geonames.org/export/dump/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Wikidata entity API",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+      "license": "CC0-1.0"
+    }
+  ],
+  "patch_count": 100,
+  "countries_sha256": "56e03e1451a25887ddd4f67cd062456c2b9990b1f352410837a87fd842246287",
+  "patches_sha256": "2583cf23f2231404b9d2d73c2ee12e0cc0ea7a63e131eb2a6b277aaea7f4e4ad"
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "patch": "ithaca_gardens_and_birds",
+    "excluded_unresolved_names": [
+      "Sapsucker Woods"
+    ]
+  },
+  {
+    "patch": "ithaca_downtown_day",
+    "excluded_unresolved_names": [
+      "Ithaca Farmers Market"
+    ]
+  }
+]

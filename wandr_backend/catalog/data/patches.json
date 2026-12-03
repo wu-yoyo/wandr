@@ -1,0 +1,2013 @@
+[
+  {
+    "code": "ithaca_first_weekend",
+    "name": "First Weekend in Ithaca",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 3,
+    "rule": {
+      "regions": [
+        "greater-ithaca"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_local",
+    "name": "Starting to Feel Local",
+    "description": "Visit and rate 10 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 10,
+    "rule": {
+      "regions": [
+        "greater-ithaca"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_gorge_quad",
+    "name": "Gorge-ous Quartet",
+    "description": "Visit and rate 4 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 4,
+    "rule": {
+      "members": [
+        "wikidata:Q1662514",
+        "wikidata:Q16909460",
+        "wikidata:Q2308128",
+        "wikidata:Q7345122"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_falling_for_it",
+    "name": "Falling for Ithaca",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q134089028",
+        "wikidata:Q16909460",
+        "wikidata:Q97355797"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_campus_classics",
+    "name": "Campus Classics",
+    "description": "Visit and rate 4 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 4,
+    "rule": {
+      "members": [
+        "wikidata:Q108937984",
+        "wikidata:Q112663947",
+        "wikidata:Q49115",
+        "wikidata:Q7399120"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_cornell_deep_dive",
+    "name": "Big Red Wanderer",
+    "description": "Visit and rate 7 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 7,
+    "rule": {
+      "members": [
+        "wikidata:Q108937984",
+        "wikidata:Q112663947",
+        "wikidata:Q34641504",
+        "wikidata:Q385057",
+        "wikidata:Q4756809",
+        "wikidata:Q49115",
+        "wikidata:Q7399120"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_curious_minds",
+    "name": "Curious Minds",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q5734055",
+        "wikidata:Q6941080",
+        "wikidata:Q7433718"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_gardens_and_birds",
+    "name": "Leaves & Feathers",
+    "description": "Visit and rate 2 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 2,
+    "rule": {
+      "members": [
+        "wikidata:Q2997535",
+        "wikidata:Q385057"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_lake_break",
+    "name": "Take a Lake Break",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q4730660",
+        "wikidata:Q5055477",
+        "wikidata:Q7615906"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_curtain_call",
+    "name": "Ithaca Curtain Call",
+    "description": "Visit and rate 2 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 2,
+    "rule": {
+      "members": [
+        "wikidata:Q5647907",
+        "wikidata:Q7603563"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_downtown_day",
+    "name": "Downtown Day Out",
+    "description": "Visit and rate 2 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 2,
+    "rule": {
+      "members": [
+        "wikidata:Q6094481",
+        "wikidata:Q7433718"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_two_campuses",
+    "name": "Two-Campus Tour",
+    "description": "Visit and rate 2 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 2,
+    "rule": {
+      "members": [
+        "wikidata:Q3540690",
+        "wikidata:Q49115"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_state_park_sampler",
+    "name": "Ithaca State Park Sampler",
+    "description": "Visit and rate 4 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 4,
+    "rule": {
+      "members": [
+        "wikidata:Q1662514",
+        "wikidata:Q2308128",
+        "wikidata:Q4730660",
+        "wikidata:Q7345122"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_museum_duo",
+    "name": "A Little More Curious",
+    "description": "Visit and rate 2 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 2,
+    "rule": {
+      "regions": [
+        "greater-ithaca"
+      ],
+      "subtypes": [
+        "museum"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_green_six",
+    "name": "Six Shades of Green",
+    "description": "Visit and rate 6 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 6,
+    "rule": {
+      "regions": [
+        "greater-ithaca"
+      ],
+      "subtypes": [
+        "urban_park",
+        "state_park",
+        "forest",
+        "garden",
+        "nature_reserve"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_forest_bather",
+    "name": "Forest Bather",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 3,
+    "rule": {
+      "regions": [
+        "greater-ithaca"
+      ],
+      "subtypes": [
+        "forest"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_lake_to_garden",
+    "name": "Lake to Garden",
+    "description": "Visit and rate 2 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 2,
+    "rule": {
+      "members": [
+        "wikidata:Q34641504",
+        "wikidata:Q385057"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_waterfall_duo",
+    "name": "Follow the Water",
+    "description": "Visit and rate 2 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 2,
+    "rule": {
+      "regions": [
+        "greater-ithaca"
+      ],
+      "subtypes": [
+        "waterfall"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_twenty",
+    "name": "Ithaca, Twenty Ways",
+    "description": "Visit and rate 20 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 20,
+    "rule": {
+      "regions": [
+        "greater-ithaca"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "hard",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "ithaca_grand_tour",
+    "name": "The Ithaca Collection",
+    "description": "Visit and rate 25 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 25,
+    "rule": {
+      "members": [
+        "wikidata:Q108937984",
+        "wikidata:Q112663947",
+        "wikidata:Q134089028",
+        "wikidata:Q1662514",
+        "wikidata:Q16909460",
+        "wikidata:Q2308128",
+        "wikidata:Q2997535",
+        "wikidata:Q30625120",
+        "wikidata:Q34641504",
+        "wikidata:Q3540690",
+        "wikidata:Q385057",
+        "wikidata:Q4730660",
+        "wikidata:Q4756809",
+        "wikidata:Q49115",
+        "wikidata:Q5055477",
+        "wikidata:Q5647907",
+        "wikidata:Q5734055",
+        "wikidata:Q6094481",
+        "wikidata:Q6941080",
+        "wikidata:Q7345122",
+        "wikidata:Q7399120",
+        "wikidata:Q7433718",
+        "wikidata:Q7603563",
+        "wikidata:Q7615906",
+        "wikidata:Q97355797"
+      ]
+    },
+    "series": "greater-ithaca",
+    "difficulty": "hard",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_first_bite",
+    "name": "First Bite of the Big Apple",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 3,
+    "rule": {
+      "regions": [
+        "nyc"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_ten_stories",
+    "name": "Ten New York Stories",
+    "description": "Visit and rate 10 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 10,
+    "rule": {
+      "regions": [
+        "nyc"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_city_regular",
+    "name": "City Regular",
+    "description": "Visit and rate 25 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 25,
+    "rule": {
+      "regions": [
+        "nyc"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "hard",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_five_borough_sampler",
+    "name": "Five-Borough Sampler",
+    "description": "Visit and rate 5 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 5,
+    "rule": {
+      "members": [
+        "wikidata:Q160236",
+        "wikidata:Q632682",
+        "wikidata:Q717956",
+        "wikidata:Q739792",
+        "wikidata:Q7400442"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_skyline_trio",
+    "name": "Skyline Trio",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q11245",
+        "wikidata:Q11274",
+        "wikidata:Q9188"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_postcard",
+    "name": "New York Postcards",
+    "description": "Visit and rate 5 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 5,
+    "rule": {
+      "members": [
+        "wikidata:Q11259",
+        "wikidata:Q11290",
+        "wikidata:Q125006",
+        "wikidata:Q160409",
+        "wikidata:Q9202"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_museum_mile",
+    "name": "A Mile of Art",
+    "description": "Visit and rate 4 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 4,
+    "rule": {
+      "members": [
+        "wikidata:Q1061142",
+        "wikidata:Q1129820",
+        "wikidata:Q160236",
+        "wikidata:Q201469"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_modern_art",
+    "name": "Modern State of Mind",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q188740",
+        "wikidata:Q201469",
+        "wikidata:Q639791"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_local_stories",
+    "name": "The City's Stories",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q1503777",
+        "wikidata:Q465765",
+        "wikidata:Q901533"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_green_escapes",
+    "name": "Green Escapes",
+    "description": "Visit and rate 5 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 5,
+    "rule": {
+      "members": [
+        "wikidata:Q1049632",
+        "wikidata:Q160409",
+        "wikidata:Q843869",
+        "wikidata:Q909592",
+        "wikidata:Q995174"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_east_river_bridges",
+    "name": "Across the East River",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q125006",
+        "wikidata:Q125050",
+        "wikidata:Q125068"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_botanic_trio",
+    "name": "Botanic Boroughs",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q1360424",
+        "wikidata:Q636275",
+        "wikidata:Q7270732"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_island_hopper",
+    "name": "New York Island Hopper",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q1190547",
+        "wikidata:Q202175",
+        "wikidata:Q909777"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_stage_door",
+    "name": "Stage Door New York",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q200959",
+        "wikidata:Q619124",
+        "wikidata:Q753437"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_sacred_spaces",
+    "name": "Quiet in the City",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q624556",
+        "wikidata:Q865655",
+        "wikidata:Q866896"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_places_of_memory",
+    "name": "Places of Memory",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q1136137",
+        "wikidata:Q24799699",
+        "wikidata:Q383996"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_queens_day",
+    "name": "A Queens Kind of Day",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q1262366",
+        "wikidata:Q465765",
+        "wikidata:Q717956"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_brooklyn_day",
+    "name": "Brooklyn in Bloom",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q1049632",
+        "wikidata:Q1360424",
+        "wikidata:Q632682"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_bronx_day",
+    "name": "Bronx Green Day",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q2915654",
+        "wikidata:Q636275",
+        "wikidata:Q739792"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "nyc_unexpected_museums",
+    "name": "Beyond the Art Museum",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q1503777",
+        "wikidata:Q465765",
+        "wikidata:Q952270"
+      ]
+    },
+    "series": "nyc",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_first_five",
+    "name": "California Dreaming",
+    "description": "Visit and rate 5 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 5,
+    "rule": {
+      "regions": [
+        "california"
+      ]
+    },
+    "series": "california",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_twenty_five",
+    "name": "Golden State Regular",
+    "description": "Visit and rate 25 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 25,
+    "rule": {
+      "regions": [
+        "california"
+      ]
+    },
+    "series": "california",
+    "difficulty": "hard",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_fifty",
+    "name": "Golden State of Mind",
+    "description": "Visit and rate 50 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 50,
+    "rule": {
+      "regions": [
+        "california"
+      ]
+    },
+    "series": "california",
+    "difficulty": "epic",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_national_nine",
+    "name": "California's National Nine",
+    "description": "Visit and rate 9 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 9,
+    "rule": {
+      "members": [
+        "wikidata:Q1163542",
+        "wikidata:Q152660",
+        "wikidata:Q1783768",
+        "wikidata:Q180402",
+        "wikidata:Q242111",
+        "wikidata:Q306193",
+        "wikidata:Q63863168",
+        "wikidata:Q735202",
+        "wikidata:Q936623"
+      ]
+    },
+    "series": "california",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_redwood_route",
+    "name": "Among Giants",
+    "description": "Visit and rate 4 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 4,
+    "rule": {
+      "members": [
+        "wikidata:Q1195839",
+        "wikidata:Q2660872",
+        "wikidata:Q2894242",
+        "wikidata:Q63863168"
+      ]
+    },
+    "series": "california",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_sf_icons",
+    "name": "San Francisco Postcards",
+    "description": "Visit and rate 5 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 5,
+    "rule": {
+      "members": [
+        "wikidata:Q1107297",
+        "wikidata:Q131354",
+        "wikidata:Q1408117",
+        "wikidata:Q44440",
+        "wikidata:Q966263"
+      ]
+    },
+    "series": "california",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_sf_museums",
+    "name": "Curious in San Francisco",
+    "description": "Visit and rate 4 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 4,
+    "rule": {
+      "members": [
+        "wikidata:Q1470276",
+        "wikidata:Q206518",
+        "wikidata:Q913672",
+        "wikidata:Q965731"
+      ]
+    },
+    "series": "california",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_sf_gardens",
+    "name": "Golden Gate Greens",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q3270367",
+        "wikidata:Q589884",
+        "wikidata:Q635559"
+      ]
+    },
+    "series": "california",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_la_icons",
+    "name": "Los Angeles, On Location",
+    "description": "Visit and rate 4 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 4,
+    "rule": {
+      "members": [
+        "wikidata:Q180376",
+        "wikidata:Q575901",
+        "wikidata:Q595439",
+        "wikidata:Q71719"
+      ]
+    },
+    "series": "california",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_la_art",
+    "name": "Art Under the Sun",
+    "description": "Visit and rate 4 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 4,
+    "rule": {
+      "members": [
+        "wikidata:Q1641836",
+        "wikidata:Q17060100",
+        "wikidata:Q180401",
+        "wikidata:Q29247"
+      ]
+    },
+    "series": "california",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_la_curiosity",
+    "name": "LA Curiosity Cabinet",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q1067376",
+        "wikidata:Q1147168",
+        "wikidata:Q2502709"
+      ]
+    },
+    "series": "california",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_san_diego",
+    "name": "San Diego Starter Pack",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q3329805",
+        "wikidata:Q804697",
+        "wikidata:Q818395"
+      ]
+    },
+    "series": "california",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_aquariums",
+    "name": "Pacific Blue",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q12053158",
+        "wikidata:Q1754233",
+        "wikidata:Q4782759"
+      ]
+    },
+    "series": "california",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_big_sur",
+    "name": "Big Sur, Big Views",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q1453771",
+        "wikidata:Q4919293",
+        "wikidata:Q6802765"
+      ]
+    },
+    "series": "california",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_coastal_parks",
+    "name": "Coast With the Most",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q1142351",
+        "wikidata:Q146341",
+        "wikidata:Q6523617"
+      ]
+    },
+    "series": "california",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_history",
+    "name": "California Chapters",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q1026860",
+        "wikidata:Q1413807",
+        "wikidata:Q378143"
+      ]
+    },
+    "series": "california",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_desert",
+    "name": "Desert Detour",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q242111",
+        "wikidata:Q614115",
+        "wikidata:Q735202"
+      ]
+    },
+    "series": "california",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_big_trees",
+    "name": "Big Tree Energy",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q152660",
+        "wikidata:Q5018624",
+        "wikidata:Q936623"
+      ]
+    },
+    "series": "california",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_silicon_valley",
+    "name": "Silicon Valley Side Quest",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q41506",
+        "wikidata:Q608039",
+        "wikidata:Q964035"
+      ]
+    },
+    "series": "california",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "california_theme_parks",
+    "name": "California Play Days",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q1207585",
+        "wikidata:Q1337576",
+        "wikidata:Q181185"
+      ]
+    },
+    "series": "california",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "journey_1",
+    "name": "First Footstep",
+    "description": "Visit and rate 1 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 1,
+    "rule": {},
+    "series": "milestones",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "journey_5",
+    "name": "Getting Out There",
+    "description": "Visit and rate 5 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 5,
+    "rule": {},
+    "series": "milestones",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "journey_10",
+    "name": "Ten Places, Ten Stories",
+    "description": "Visit and rate 10 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 10,
+    "rule": {},
+    "series": "milestones",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "journey_25",
+    "name": "Wander Habit",
+    "description": "Visit and rate 25 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 25,
+    "rule": {},
+    "series": "milestones",
+    "difficulty": "hard",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "journey_50",
+    "name": "A World of Memories",
+    "description": "Visit and rate 50 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 50,
+    "rule": {},
+    "series": "milestones",
+    "difficulty": "epic",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "journey_100",
+    "name": "The Hundred Club",
+    "description": "Visit and rate 100 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 100,
+    "rule": {},
+    "series": "milestones",
+    "difficulty": "epic",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "cities_3",
+    "name": "City Collector · 3",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 3,
+    "rule": {
+      "categories": [
+        "city"
+      ]
+    },
+    "series": "milestones",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "cities_10",
+    "name": "City Collector · 10",
+    "description": "Visit and rate 10 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 10,
+    "rule": {
+      "categories": [
+        "city"
+      ]
+    },
+    "series": "milestones",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "cities_25",
+    "name": "City Collector · 25",
+    "description": "Visit and rate 25 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 25,
+    "rule": {
+      "categories": [
+        "city"
+      ]
+    },
+    "series": "milestones",
+    "difficulty": "hard",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "countries_3",
+    "name": "Passport Chapters · 3",
+    "description": "Check in at destinations in 3 distinct countries or territories.",
+    "rule_type": "distinct_countries",
+    "target_count": 3,
+    "rule": {},
+    "series": "world",
+    "difficulty": "easy",
+    "symbol": "globe",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "countries_5",
+    "name": "Passport Chapters · 5",
+    "description": "Check in at destinations in 5 distinct countries or territories.",
+    "rule_type": "distinct_countries",
+    "target_count": 5,
+    "rule": {},
+    "series": "world",
+    "difficulty": "medium",
+    "symbol": "globe",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "countries_10",
+    "name": "Passport Chapters · 10",
+    "description": "Check in at destinations in 10 distinct countries or territories.",
+    "rule_type": "distinct_countries",
+    "target_count": 10,
+    "rule": {},
+    "series": "world",
+    "difficulty": "medium",
+    "symbol": "globe",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "countries_25",
+    "name": "Passport Chapters · 25",
+    "description": "Check in at destinations in 25 distinct countries or territories.",
+    "rule_type": "distinct_countries",
+    "target_count": 25,
+    "rule": {},
+    "series": "world",
+    "difficulty": "hard",
+    "symbol": "globe",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "continents_3",
+    "name": "Continental Drift · 3",
+    "description": "Check in on 3 distinct continents (GeoNames continent grouping).",
+    "rule_type": "distinct_continents",
+    "target_count": 3,
+    "rule": {},
+    "series": "world",
+    "difficulty": "easy",
+    "symbol": "globe.americas",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "continents_6",
+    "name": "Continental Drift · 6",
+    "description": "Check in on 6 distinct continents (GeoNames continent grouping).",
+    "rule_type": "distinct_continents",
+    "target_count": 6,
+    "rule": {},
+    "series": "world",
+    "difficulty": "medium",
+    "symbol": "globe.americas",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "theme_museum_5",
+    "name": "Museum Mood",
+    "description": "Visit and rate 5 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 5,
+    "rule": {
+      "subtypes": [
+        "museum"
+      ]
+    },
+    "series": "themes",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "theme_museum_10",
+    "name": "Museum Marathon",
+    "description": "Visit and rate 10 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 10,
+    "rule": {
+      "subtypes": [
+        "museum"
+      ]
+    },
+    "series": "themes",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "theme_garden_5",
+    "name": "Growing Places",
+    "description": "Visit and rate 5 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 5,
+    "rule": {
+      "subtypes": [
+        "garden"
+      ]
+    },
+    "series": "themes",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "theme_bridge_5",
+    "name": "Bridge the Gap",
+    "description": "Visit and rate 5 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 5,
+    "rule": {
+      "subtypes": [
+        "bridge"
+      ]
+    },
+    "series": "themes",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "theme_national_park_5",
+    "name": "Park Passport",
+    "description": "Visit and rate 5 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 5,
+    "rule": {
+      "subtypes": [
+        "national_park"
+      ]
+    },
+    "series": "themes",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "alphabet_a",
+    "name": "Around the World in A",
+    "description": "Visit every country in this fixed A-themed collection. See the checklist for the exact English-name convention.",
+    "rule_type": "country_set",
+    "target_count": 11,
+    "rule": {
+      "members": [
+        "AF",
+        "AL",
+        "DZ",
+        "AD",
+        "AO",
+        "AG",
+        "AR",
+        "AM",
+        "AU",
+        "AT",
+        "AZ"
+      ]
+    },
+    "series": "alphabet",
+    "difficulty": "hard",
+    "symbol": "globe",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "alphabet_b",
+    "name": "Around the World in B",
+    "description": "Visit every country in this fixed B-themed collection. See the checklist for the exact English-name convention.",
+    "rule_type": "country_set",
+    "target_count": 17,
+    "rule": {
+      "members": [
+        "BS",
+        "BH",
+        "BD",
+        "BB",
+        "BY",
+        "BE",
+        "BZ",
+        "BJ",
+        "BT",
+        "BO",
+        "BA",
+        "BW",
+        "BR",
+        "BN",
+        "BG",
+        "BF",
+        "BI"
+      ]
+    },
+    "series": "alphabet",
+    "difficulty": "hard",
+    "symbol": "globe",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "alphabet_c",
+    "name": "Around the World in C",
+    "description": "Visit every country in this fixed C-themed collection. See the checklist for the exact English-name convention.",
+    "rule_type": "country_set",
+    "target_count": 15,
+    "rule": {
+      "members": [
+        "CV",
+        "KH",
+        "CM",
+        "CA",
+        "CF",
+        "TD",
+        "CL",
+        "CN",
+        "CO",
+        "KM",
+        "CR",
+        "HR",
+        "CU",
+        "CY",
+        "CZ"
+      ]
+    },
+    "series": "alphabet",
+    "difficulty": "hard",
+    "symbol": "globe",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "alphabet_d",
+    "name": "Around the World in D",
+    "description": "Visit every country in this fixed D-themed collection. See the checklist for the exact English-name convention.",
+    "rule_type": "country_set",
+    "target_count": 5,
+    "rule": {
+      "members": [
+        "DK",
+        "DJ",
+        "DM",
+        "DO",
+        "CD"
+      ]
+    },
+    "series": "alphabet",
+    "difficulty": "medium",
+    "symbol": "globe",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "alphabet_e",
+    "name": "Around the World in E",
+    "description": "Visit every country in this fixed E-themed collection. See the checklist for the exact English-name convention.",
+    "rule_type": "country_set",
+    "target_count": 8,
+    "rule": {
+      "members": [
+        "EC",
+        "EG",
+        "SV",
+        "GQ",
+        "ER",
+        "EE",
+        "SZ",
+        "ET"
+      ]
+    },
+    "series": "alphabet",
+    "difficulty": "medium",
+    "symbol": "globe",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "alphabet_f",
+    "name": "Around the World in F",
+    "description": "Visit every country in this fixed F-themed collection. See the checklist for the exact English-name convention.",
+    "rule_type": "country_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "FJ",
+        "FI",
+        "FR"
+      ]
+    },
+    "series": "alphabet",
+    "difficulty": "easy",
+    "symbol": "globe",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "alphabet_g",
+    "name": "Around the World in G",
+    "description": "Visit every country in this fixed G-themed collection. See the checklist for the exact English-name convention.",
+    "rule_type": "country_set",
+    "target_count": 11,
+    "rule": {
+      "members": [
+        "GA",
+        "GM",
+        "GE",
+        "DE",
+        "GH",
+        "GR",
+        "GD",
+        "GT",
+        "GN",
+        "GW",
+        "GY"
+      ]
+    },
+    "series": "alphabet",
+    "difficulty": "hard",
+    "symbol": "globe",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "alphabet_i",
+    "name": "Around the World in I",
+    "description": "Visit every country in this fixed I-themed collection. See the checklist for the exact English-name convention.",
+    "rule_type": "country_set",
+    "target_count": 9,
+    "rule": {
+      "members": [
+        "IS",
+        "IN",
+        "ID",
+        "IR",
+        "IQ",
+        "IE",
+        "IL",
+        "IT",
+        "CI"
+      ]
+    },
+    "series": "alphabet",
+    "difficulty": "medium",
+    "symbol": "globe",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "alphabet_j",
+    "name": "Around the World in J",
+    "description": "Visit every country in this fixed J-themed collection. See the checklist for the exact English-name convention.",
+    "rule_type": "country_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "JM",
+        "JP",
+        "JO"
+      ]
+    },
+    "series": "alphabet",
+    "difficulty": "easy",
+    "symbol": "globe",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "alphabet_p",
+    "name": "Around the World in P",
+    "description": "Visit every country in this fixed P-themed collection. See the checklist for the exact English-name convention.",
+    "rule_type": "country_set",
+    "target_count": 10,
+    "rule": {
+      "members": [
+        "PK",
+        "PW",
+        "PA",
+        "PG",
+        "PY",
+        "PE",
+        "PH",
+        "PL",
+        "PT",
+        "PS"
+      ]
+    },
+    "series": "alphabet",
+    "difficulty": "medium",
+    "symbol": "globe",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "world_new_seven",
+    "name": "Seven Modern Wonders",
+    "description": "Visit and rate 7 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 7,
+    "rule": {
+      "members": [
+        "wikidata:Q10285",
+        "wikidata:Q12501",
+        "wikidata:Q5788",
+        "wikidata:Q5859",
+        "wikidata:Q676203",
+        "wikidata:Q79961",
+        "wikidata:Q9141"
+      ]
+    },
+    "series": "world-collections",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "world_paris",
+    "name": "Paris Postcards",
+    "description": "Visit and rate 5 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 5,
+    "rule": {
+      "members": [
+        "wikidata:Q19675",
+        "wikidata:Q23402",
+        "wikidata:Q243",
+        "wikidata:Q2981",
+        "wikidata:Q64436"
+      ]
+    },
+    "series": "world-collections",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "world_london",
+    "name": "London Calling",
+    "description": "Visit and rate 5 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 5,
+    "rule": {
+      "members": [
+        "wikidata:Q41225",
+        "wikidata:Q5933",
+        "wikidata:Q62378",
+        "wikidata:Q6373",
+        "wikidata:Q83125"
+      ]
+    },
+    "series": "world-collections",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "world_kyoto",
+    "name": "Kyoto in Three Stops",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q221716",
+        "wikidata:Q270983",
+        "wikidata:Q714828"
+      ]
+    },
+    "series": "world-collections",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "world_ancient",
+    "name": "Echoes of the Ancient World",
+    "description": "Visit and rate 5 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 5,
+    "rule": {
+      "members": [
+        "wikidata:Q10285",
+        "wikidata:Q131013",
+        "wikidata:Q37200",
+        "wikidata:Q43473",
+        "wikidata:Q5788"
+      ]
+    },
+    "series": "world-collections",
+    "difficulty": "medium",
+    "symbol": "seal",
+    "secret": false,
+    "hint": null,
+    "version": 1
+  },
+  {
+    "code": "secret_booked",
+    "name": "Booked & Busy",
+    "description": "Visit and rate 2 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 2,
+    "rule": {
+      "members": [
+        "wikidata:Q108937984",
+        "wikidata:Q7013887"
+      ]
+    },
+    "series": "secret",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": true,
+    "hint": "Some of the best journeys start between the shelves.",
+    "version": 1
+  },
+  {
+    "code": "secret_screen_trip",
+    "name": "A Change of Scene",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 3,
+    "rule": {
+      "members": [
+        "wikidata:Q1337576",
+        "wikidata:Q180376",
+        "wikidata:Q465765"
+      ]
+    },
+    "series": "secret",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": true,
+    "hint": "Follow the story from one coast to the other.",
+    "version": 1
+  },
+  {
+    "code": "secret_coast_to_coast",
+    "name": "Coast to Coast",
+    "description": "Visit and rate 2 distinct destinations in this collection.",
+    "rule_type": "destination_set",
+    "target_count": 2,
+    "rule": {
+      "members": [
+        "wikidata:Q125006",
+        "wikidata:Q44440"
+      ]
+    },
+    "series": "secret",
+    "difficulty": "easy",
+    "symbol": "seal",
+    "secret": true,
+    "hint": "Two coasts. Two iconic crossings.",
+    "version": 1
+  },
+  {
+    "code": "secret_green_thumb",
+    "name": "Green Thumb",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 3,
+    "rule": {
+      "subtypes": [
+        "garden"
+      ]
+    },
+    "series": "secret",
+    "difficulty": "easy",
+    "symbol": "leaf",
+    "secret": true,
+    "hint": "A little green goes a long way.",
+    "version": 1
+  },
+  {
+    "code": "secret_water_music",
+    "name": "Water Music",
+    "description": "Visit and rate 3 distinct destinations in this collection.",
+    "rule_type": "visit_count",
+    "target_count": 3,
+    "rule": {
+      "subtypes": [
+        "waterfall"
+      ]
+    },
+    "series": "secret",
+    "difficulty": "easy",
+    "symbol": "water.waves",
+    "secret": true,
+    "hint": "Find a few places where the water does the talking.",
+    "version": 1
+  }
+]

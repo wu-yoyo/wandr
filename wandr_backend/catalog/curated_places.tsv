@@ -1,0 +1,341 @@
+# region|subtype|English Wikidata search label|country code
+# Regional destinations prioritized for collection design. Coordinates come from Wikidata, not guesses.
+greater-ithaca|waterfall|Ithaca Falls|US
+greater-ithaca|garden|Cornell Botanic Gardens|US
+greater-ithaca|landmark|Ithaca Commons|US
+greater-ithaca|urban_park|Stewart Park|US
+greater-ithaca|museum|Herbert F. Johnson Museum of Art|US
+greater-ithaca|state_park|Buttermilk Falls State Park|US
+greater-ithaca|state_park|Robert H. Treman State Park|US
+greater-ithaca|state_park|Taughannock Falls State Park|US
+greater-ithaca|gorge|Cascadilla Gorge|US
+greater-ithaca|lake|Beebe Lake|US
+greater-ithaca|university|Cornell University|US
+greater-ithaca|landmark|McGraw Tower|US
+greater-ithaca|historic_site|Andrew Dickson White House|US
+greater-ithaca|church|Sage Chapel|US
+greater-ithaca|library|Uris Library|US
+greater-ithaca|nature_center|Cornell Lab of Ornithology|US
+greater-ithaca|nature_reserve|Sapsucker Woods|US
+greater-ithaca|museum|Museum of the Earth|US
+greater-ithaca|museum|Sciencenter|US
+greater-ithaca|theatre|State Theatre of Ithaca|US
+greater-ithaca|theatre|Hangar Theatre|US
+greater-ithaca|state_park|Allan H. Treman State Marine Park|US
+greater-ithaca|nature_center|Cayuga Nature Center|US
+greater-ithaca|waterfall|Triphammer Falls|US
+greater-ithaca|waterfall|Lucifer Falls|US
+greater-ithaca|university|Ithaca College|US
+greater-ithaca|market|Ithaca Farmers Market|US
+nyc|monument|Statue of Liberty|US
+nyc|historic_site|Ellis Island|US
+nyc|urban_park|Central Park|US
+nyc|bridge|Brooklyn Bridge|US
+nyc|skyscraper|Empire State Building|US
+nyc|landmark|Times Square|US
+nyc|landmark|Rockefeller Center|US
+nyc|museum|Metropolitan Museum of Art|US
+nyc|museum|Museum of Modern Art|US
+nyc|museum|Solomon R. Guggenheim Museum|US
+nyc|museum|American Museum of Natural History|US
+nyc|museum|Whitney Museum of American Art|US
+nyc|museum|Brooklyn Museum|US
+nyc|museum|The Cloisters|US
+nyc|museum|Tenement Museum|US
+nyc|museum|New York Transit Museum|US
+nyc|museum|Museum of the Moving Image|US
+nyc|museum|Intrepid Museum|US
+nyc|museum|Cooper Hewitt, Smithsonian Design Museum|US
+nyc|museum|The Frick Collection|US
+nyc|memorial|National September 11 Memorial & Museum|US
+nyc|landmark|Grand Central Terminal|US
+nyc|library|New York Public Library Main Branch|US
+nyc|skyscraper|Chrysler Building|US
+nyc|skyscraper|One World Trade Center|US
+nyc|urban_park|High Line|US
+nyc|urban_park|Bryant Park|US
+nyc|urban_park|Washington Square Park|US
+nyc|urban_park|Prospect Park|US
+nyc|urban_park|Brooklyn Bridge Park|US
+nyc|urban_park|Flushing Meadows–Corona Park|US
+nyc|urban_park|The Battery|US
+nyc|urban_park|Riverside Park|US
+nyc|urban_park|Fort Tryon Park|US
+nyc|urban_park|Pelham Bay Park|US
+nyc|urban_park|Van Cortlandt Park|US
+nyc|urban_park|Socrates Sculpture Park|US
+nyc|urban_park|Gantry Plaza State Park|US
+nyc|urban_park|Little Island at Pier 55|US
+nyc|garden|Brooklyn Botanic Garden|US
+nyc|garden|New York Botanical Garden|US
+nyc|garden|Queens Botanical Garden|US
+nyc|garden|Conservatory Garden|US
+nyc|zoo|Bronx Zoo|US
+nyc|zoo|Central Park Zoo|US
+nyc|aquarium|New York Aquarium|US
+nyc|island|Governors Island|US
+nyc|island|Roosevelt Island|US
+nyc|beach|Coney Island|US
+nyc|beach|Rockaway Beach, Queens|US
+nyc|bridge|Manhattan Bridge|US
+nyc|bridge|Williamsburg Bridge|US
+nyc|bridge|Queensboro Bridge|US
+nyc|bridge|George Washington Bridge|US
+nyc|bridge|Verrazzano-Narrows Bridge|US
+nyc|theatre|Radio City Music Hall|US
+nyc|theatre|Carnegie Hall|US
+nyc|theatre|Apollo Theater|US
+nyc|arts_center|Lincoln Center|US
+nyc|church|St. Patrick's Cathedral|US
+nyc|church|Cathedral of St. John the Divine|US
+nyc|church|Trinity Church|US
+nyc|historic_site|Federal Hall|US
+nyc|historic_site|Stonewall National Monument|US
+nyc|historic_site|African Burial Ground National Monument|US
+nyc|historic_site|Castle Clinton|US
+nyc|landmark|Flatiron Building|US
+nyc|landmark|Unisphere|US
+nyc|landmark|Bethesda Terrace and Fountain|US
+nyc|landmark|Strawberry Fields|US
+nyc|market|Chelsea Market|US
+nyc|market|Essex Market|US
+nyc|historic_site|Snug Harbor Cultural Center and Botanical Garden|US
+nyc|historic_site|Historic Richmond Town|US
+nyc|nature_reserve|Jamaica Bay Wildlife Refuge|US
+nyc|museum|Louis Armstrong House|US
+nyc|museum|El Museo del Barrio|US
+nyc|museum|Museum of the City of New York|US
+nyc|landmark|Vessel|US
+california|national_park|Yosemite National Park|US
+california|national_park|Joshua Tree National Park|US
+california|national_park|Death Valley National Park|US
+california|national_park|Sequoia National Park|US
+california|national_park|Kings Canyon National Park|US
+california|national_park|Lassen Volcanic National Park|US
+california|national_park|Pinnacles National Park|US
+california|national_park|Channel Islands National Park|US
+california|national_park|Redwood National and State Parks|US
+california|bridge|Golden Gate Bridge|US
+california|island|Alcatraz Island|US
+california|urban_park|Golden Gate Park|US
+california|historic_site|Presidio of San Francisco|US
+california|landmark|Palace of Fine Arts|US
+california|museum|California Academy of Sciences|US
+california|museum|de Young Museum|US
+california|museum|San Francisco Museum of Modern Art|US
+california|museum|Exploratorium|US
+california|museum|Legion of Honor|US
+california|garden|Japanese Tea Garden|US
+california|garden|San Francisco Botanical Garden|US
+california|landmark|Coit Tower|US
+california|landmark|Lombard Street|US
+california|landmark|Painted Ladies|US
+california|landmark|Ferry Building|US
+california|landmark|Pier 39|US
+california|urban_park|Lands End|US
+california|urban_park|Crissy Field|US
+california|landmark|Twin Peaks|US
+california|monument|Muir Woods National Monument|US
+california|national_seashore|Point Reyes National Seashore|US
+california|state_park|Mount Tamalpais State Park|US
+california|state_park|Angel Island State Park|US
+california|university|Stanford University|US
+california|university|University of California, Berkeley|US
+california|museum|Computer History Museum|US
+california|museum|Winchester Mystery House|US
+california|museum|Oakland Museum of California|US
+california|garden|Filoli|US
+california|garden|University of California Botanical Garden|US
+california|landmark|Griffith Observatory|US
+california|urban_park|Griffith Park|US
+california|landmark|Hollywood Sign|US
+california|landmark|Hollywood Walk of Fame|US
+california|museum|Getty Center|US
+california|museum|Getty Villa|US
+california|museum|Los Angeles County Museum of Art|US
+california|museum|The Broad|US
+california|museum|La Brea Tar Pits|US
+california|museum|California Science Center|US
+california|museum|Natural History Museum of Los Angeles County|US
+california|museum|Petersen Automotive Museum|US
+california|garden|Huntington Library|US
+california|theatre|Walt Disney Concert Hall|US
+california|theatre|Hollywood Bowl|US
+california|landmark|Santa Monica Pier|US
+california|beach|Venice Beach|US
+california|museum|Battleship USS Iowa Museum|US
+california|aquarium|Aquarium of the Pacific|US
+california|theme_park|Disneyland|US
+california|theme_park|Disney California Adventure|US
+california|theme_park|Universal Studios Hollywood|US
+california|theme_park|Knott's Berry Farm|US
+california|urban_park|Balboa Park|US
+california|zoo|San Diego Zoo|US
+california|zoo|San Diego Zoo Safari Park|US
+california|museum|USS Midway Museum|US
+california|historic_site|Old Town San Diego State Historic Park|US
+california|monument|Cabrillo National Monument|US
+california|nature_reserve|Torrey Pines State Natural Reserve|US
+california|beach|La Jolla Cove|US
+california|beach|Coronado Beach|US
+california|aquarium|Birch Aquarium|US
+california|aquarium|Monterey Bay Aquarium|US
+california|bridge|Bixby Creek Bridge|US
+california|state_park|Point Lobos State Natural Reserve|US
+california|state_park|Julia Pfeiffer Burns State Park|US
+california|state_park|Pfeiffer Big Sur State Park|US
+california|waterfall|McWay Falls|US
+california|historic_site|Hearst Castle|US
+california|historic_site|Mission San Carlos Borromeo de Carmelo|US
+california|historic_site|Mission Santa Barbara|US
+california|state_park|Morro Bay State Park|US
+california|state_park|Montaña de Oro State Park|US
+california|historic_site|California State Capitol|US
+california|museum|California State Railroad Museum|US
+california|historic_site|Old Sacramento State Historic Park|US
+california|museum|Crocker Art Museum|US
+california|state_park|Emerald Bay State Park|US
+california|state_park|D. L. Bliss State Park|US
+california|lake|Mono Lake|US
+california|historic_site|Bodie State Historic Park|US
+california|state_park|Anza-Borrego Desert State Park|US
+california|state_park|Calaveras Big Trees State Park|US
+california|state_park|Humboldt Redwoods State Park|US
+california|state_park|Jedediah Smith Redwoods State Park|US
+california|state_park|Prairie Creek Redwoods State Park|US
+california|state_park|Del Norte Coast Redwoods State Park|US
+california|state_park|Big Basin Redwoods State Park|US
+california|state_park|Henry Cowell Redwoods State Park|US
+california|state_park|Crystal Cove State Park|US
+california|state_park|Malibu Creek State Park|US
+california|state_park|Leo Carrillo State Park|US
+california|beach|Huntington State Beach|US
+california|beach|Torrey Pines State Beach|US
+world|landmark|Eiffel Tower|FR
+world|museum|Louvre Museum|FR
+world|museum|Musée d'Orsay|FR
+world|historic_site|Palace of Versailles|FR
+world|church|Notre-Dame de Paris|FR
+world|monument|Arc de Triomphe|FR
+world|church|Mont-Saint-Michel|FR
+world|museum|British Museum|GB
+world|historic_site|Tower of London|GB
+world|bridge|Tower Bridge|GB
+world|landmark|Big Ben|GB
+world|church|Westminster Abbey|GB
+world|historic_site|Buckingham Palace|GB
+world|landmark|London Eye|GB
+world|museum|National Gallery|GB
+world|historic_site|Stonehenge|GB
+world|historic_site|Edinburgh Castle|GB
+world|archaeological_site|Colosseum|IT
+world|archaeological_site|Roman Forum|IT
+world|historic_site|Pantheon|IT
+world|landmark|Trevi Fountain|IT
+world|museum|Vatican Museums|VA
+world|church|St. Peter's Basilica|VA
+world|museum|Uffizi|IT
+world|church|Florence Cathedral|IT
+world|landmark|Leaning Tower of Pisa|IT
+world|church|St Mark's Basilica|IT
+world|historic_site|Doge's Palace|IT
+world|archaeological_site|Pompeii|IT
+world|church|Sagrada Família|ES
+world|urban_park|Park Güell|ES
+world|museum|Museo del Prado|ES
+world|historic_site|Alhambra|ES
+world|historic_site|Alcázar of Seville|ES
+world|museum|Guggenheim Museum Bilbao|ES
+world|landmark|Brandenburg Gate|DE
+world|historic_site|Neuschwanstein Castle|DE
+world|church|Cologne Cathedral|DE
+world|museum|Rijksmuseum|NL
+world|museum|Van Gogh Museum|NL
+world|museum|Anne Frank House|NL
+world|historic_site|Schönbrunn Palace|AT
+world|historic_site|Prague Castle|CZ
+world|bridge|Charles Bridge|CZ
+world|archaeological_site|Acropolis of Athens|GR
+world|church|Hagia Sophia|TR
+world|historic_site|Topkapı Palace|TR
+world|archaeological_site|Petra|JO
+world|archaeological_site|Great Pyramid of Giza|EG
+world|archaeological_site|Abu Simbel temples|EG
+world|archaeological_site|Karnak|EG
+world|historic_site|Taj Mahal|IN
+world|historic_site|Amber Fort|IN
+world|historic_site|Red Fort|IN
+world|monument|Qutb Minar|IN
+world|temple|Golden Temple|IN
+world|historic_site|Great Wall of China|CN
+world|historic_site|Forbidden City|CN
+world|historic_site|Temple of Heaven|CN
+world|archaeological_site|Terracotta Army|CN
+world|historic_site|Summer Palace|CN
+world|temple|Fushimi Inari-taisha|JP
+world|temple|Kiyomizu-dera|JP
+world|temple|Kinkaku-ji|JP
+world|temple|Sensō-ji|JP
+world|landmark|Tokyo Skytree|JP
+world|landmark|Tokyo Tower|JP
+world|historic_site|Himeji Castle|JP
+world|historic_site|Hiroshima Peace Memorial|JP
+world|temple|Itsukushima Shrine|JP
+world|temple|Tōdai-ji|JP
+world|historic_site|Gyeongbokgung|KR
+world|historic_site|Changdeokgung|KR
+world|temple|Angkor Wat|KH
+world|temple|Borobudur|ID
+world|temple|Prambanan|ID
+world|historic_site|Grand Palace|TH
+world|temple|Wat Arun|TH
+world|temple|Wat Pho|TH
+world|garden|Gardens by the Bay|SG
+world|garden|Singapore Botanic Gardens|SG
+world|landmark|Merlion|SG
+world|skyscraper|Petronas Towers|MY
+world|temple|Batu Caves|MY
+world|skyscraper|Burj Khalifa|AE
+world|church|Sheikh Zayed Grand Mosque|AE
+world|theatre|Sydney Opera House|AU
+world|bridge|Sydney Harbour Bridge|AU
+world|beach|Bondi Beach|AU
+world|landmark|Uluru|AU
+world|national_park|Fiordland National Park|NZ
+world|national_park|Tongariro National Park|NZ
+world|national_park|Banff National Park|CA
+world|national_park|Jasper National Park|CA
+world|waterfall|Niagara Falls|CA
+world|landmark|CN Tower|CA
+world|archaeological_site|Chichen Itza|MX
+world|archaeological_site|Teotihuacan|MX
+world|archaeological_site|Machu Picchu|PE
+world|monument|Christ the Redeemer|BR
+world|waterfall|Iguazu Falls|AR
+world|national_park|Torres del Paine National Park|CL
+world|national_park|Kruger National Park|ZA
+world|landmark|Table Mountain|ZA
+world|historic_site|Robben Island|ZA
+world|national_park|Serengeti National Park|TZ
+world|waterfall|Victoria Falls|ZW
+world|national_park|Yellowstone National Park|US
+world|national_park|Grand Canyon National Park|US
+world|national_park|Zion National Park|US
+world|national_park|Bryce Canyon National Park|US
+world|national_park|Arches National Park|US
+world|national_park|Acadia National Park|US
+world|national_park|Great Smoky Mountains National Park|US
+world|national_park|Everglades National Park|US
+world|national_park|Olympic National Park|US
+world|national_park|Glacier National Park|US
+world|national_park|Rocky Mountain National Park|US
+world|museum|National Air and Space Museum|US
+world|museum|National Museum of Natural History|US
+world|memorial|Lincoln Memorial|US
+world|monument|Washington Monument|US
+world|historic_site|Independence Hall|US
+world|monument|Gateway Arch|US
+world|monument|Mount Rushmore|US
+world|landmark|Space Needle|US
+world|landmark|Cloud Gate|US
+world|museum|Art Institute of Chicago|US

@@ -1,1 +1,11 @@
 .DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+DerivedData/
+*.xcuserstate
+wandr_backend/catalog/.cache/
+wandr_backend/instance/backups/
+
+wandr_backend/instance/presentation*.db*
+artifacts/browser-qa/

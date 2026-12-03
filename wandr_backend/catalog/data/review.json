@@ -1,0 +1,113 @@
+[
+  {
+    "region": "greater-ithaca",
+    "subtype": "nature_reserve",
+    "name": "Sapsucker Woods",
+    "country_code": "US",
+    "candidates": [],
+    "reason": "no validated match"
+  },
+  {
+    "region": "greater-ithaca",
+    "subtype": "market",
+    "name": "Ithaca Farmers Market",
+    "country_code": "US",
+    "candidates": [],
+    "reason": "no validated match"
+  },
+  {
+    "region": "nyc",
+    "subtype": "market",
+    "name": "Essex Market",
+    "country_code": "US",
+    "candidates": [
+      {
+        "id": "Q89280301",
+        "label": "Essex Market",
+        "coordinates": []
+      },
+      {
+        "id": "Q121629341",
+        "label": "Essex Marketing Services Inc.",
+        "coordinates": []
+      },
+      {
+        "id": "Q109352463",
+        "label": "Essex Markets before 1350",
+        "coordinates": []
+      }
+    ],
+    "reason": "no validated match"
+  },
+  {
+    "region": "california",
+    "subtype": "state_park",
+    "name": "Angel Island State Park",
+    "country_code": "US",
+    "candidates": [
+      {
+        "id": "Q531734",
+        "label": "Angel Island",
+        "coordinates": [
+          {
+            "latitude": 37.86,
+            "longitude": -122.43,
+            "altitude": null,
+            "precision": 0.00027777777777778,
+            "globe": "http://www.wikidata.org/entity/Q2"
+          }
+        ]
+      },
+      {
+        "id": "Q49472596",
+        "label": "Angel Island State Park",
+        "coordinates": [
+          {
+            "latitude": 37.864166666667,
+            "longitude": -122.43194444444,
+            "altitude": null,
+            "precision": 0.00027777777777778,
+            "globe": "http://www.wikidata.org/entity/Q2"
+          }
+        ]
+      }
+    ],
+    "reason": "ambiguous"
+  },
+  {
+    "region": "nyc",
+    "subtype": "beach",
+    "name": "Rockaway Beach, Queens",
+    "country_code": "US",
+    "candidates": [
+      {
+        "id": "Q62289",
+        "label": "Rockaway Beach",
+        "coordinates": [
+          {
+            "latitude": 40.586711111111,
+            "longitude": -73.811472222222,
+            "altitude": null,
+            "precision": 0.00027777777777778,
+            "globe": "http://www.wikidata.org/entity/Q2"
+          }
+        ]
+      }
+    ],
+    "reason": "no validated match"
+  },
+  {
+    "region": "california",
+    "subtype": "beach",
+    "name": "Venice Beach",
+    "country_code": "US",
+    "candidates": [
+      {
+        "id": "Q116228628",
+        "label": "Venice Beach",
+        "coordinates": []
+      }
+    ],
+    "reason": "no validated match"
+  }
+]
