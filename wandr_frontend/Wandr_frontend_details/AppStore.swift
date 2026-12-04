@@ -82,6 +82,7 @@ struct TravelAPI {
             if FileManager.default.fileExists(atPath: demoURL.path) {
                 snapshot = try JSONDecoder.travel.decode(TravelState.self, from: Data(contentsOf: demoURL))
             } else { snapshot = DemoData.make() }
+            snapshot.normalizeAllRankings()
             snapshot.updatePatches()
             try persistDemo(snapshot)
             state = snapshot; isDemo = true; error = nil; tab = 0
@@ -194,7 +195,7 @@ struct TravelAPI {
 
     var visibleActivity: [TravelVisit] {
         guard let state else { return [] }
-        return state.activity.filter { state.following.contains($0.userId) && $0.audience == "friends" }
+        return state.activity.filter { state.following.contains($0.userId) && ["public", "friends"].contains($0.audience) }
     }
     func place(_ id: Int) -> Place? { state?.destinations.first { $0.id == id } }
     func visit(_ id: Int) -> TravelVisit? { state?.visits.first { $0.destinationId == id } }

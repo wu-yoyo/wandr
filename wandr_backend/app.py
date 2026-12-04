@@ -14,8 +14,10 @@ from werkzeug.exceptions import HTTPException, BadRequest, Unauthorized, Forbidd
 from werkzeug.security import generate_password_hash, check_password_hash
 from db import db, User, Destination, DestinationRegion, Country, Badge, Visit, WantToGo, Follow, Session
 from catalog_api import destination_page, bootstrap_catalog, SOURCES
-from migrations import upgrade, upgrade_visit_policy
+from migrations import upgrade, upgrade_visit_policy, upgrade_ranked_social
 from travel import save_visit, group, reindex, patch_progress
+from scores import visit_scores, scored_visit
+from social import register_social, unread_count
 
 
 @event.listens_for(Engine, "connect")
@@ -162,7 +164,7 @@ def create_app(config=None):
 
     def followed_destinations(query):
         shared = db.session.query(Visit.destination_id).join(Follow, Follow.following_id == Visit.user_id).filter(
-            Follow.follower_id == g.user.id, Visit.audience == "friends")
+            Follow.follower_id == g.user.id, Visit.audience.in_(("friends", "public")))
         return query.filter(Destination.id.in_(shared))
 
     @app.get("/following/destinations")
@@ -174,7 +176,7 @@ def create_app(config=None):
     @authenticated
     def sync():
         following = [f.following_id for f in Follow.query.filter_by(follower_id=g.user.id)]
-        activity = (Visit.query.filter(Visit.user_id.in_(following), Visit.audience == "friends")
+        activity = (Visit.query.filter(Visit.user_id.in_(following), Visit.audience.in_(("friends", "public")))
                     .order_by(Visit.updated_at.desc(), Visit.id.desc()).limit(100).all())
         people = User.query.filter(User.id.in_(following + [g.user.id])).all()
         visits = Visit.query.filter_by(user_id=g.user.id).order_by(Visit.visited_at.desc()).all()
@@ -183,12 +185,14 @@ def create_app(config=None):
         # Preserve existing individual-patch detail links in the bootstrap.
         referenced.update(int(b.rule_value) for b in Badge.query.filter_by(rule_type="destination") if (b.rule_value or "").isdigit())
         catalog, catalog_info = bootstrap_catalog(referenced)
+        scores = visit_scores(visits + activity)
         return jsonify(current_user=g.user.to_dict(), catalog=catalog_info,
                        destinations=[d.to_dict() for d in catalog],
-                       visits=[v.to_dict() for v in visits],
+                       visits=[scored_visit(v, scores) for v in visits],
                        wishlist=wishlist,
                        people=[u.to_dict() for u in people], following=following,
-                       activity=[v.to_dict() for v in activity], patches=patch_progress(g.user.id))
+                       activity=[scored_visit(v, scores) for v in activity], patches=patch_progress(g.user.id),
+                       unread_notifications=unread_count(g.user.id))
 
     @app.get("/catalog/sources")
     def sources():
@@ -273,7 +277,7 @@ def create_app(config=None):
     def visit_save(destination_id):
         visit = save_visit(g.user.id, destination_or_404(destination_id), body())
         db.session.commit()
-        return jsonify(visit.to_dict())
+        return jsonify(scored_visit(visit))
 
     @app.delete("/visits/<int:destination_id>")
     @authenticated
@@ -342,9 +346,11 @@ def create_app(config=None):
     def badges(user_id):
         return jsonify(patch_progress(user_id))
 
+    register_social(app, authenticated, body)
     with app.app_context():
         upgrade()
         upgrade_visit_policy()
+        upgrade_ranked_social()
     return app
 
 

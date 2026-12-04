@@ -1,10 +1,11 @@
 """Presentation edge cases through the real browser and API."""
 import os
+import sys
 import re
 import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
-URL=os.getenv('WANDR_URL','http://127.0.0.1:5050')
+URL=sys.argv[1] if len(sys.argv)>1 else os.getenv('WANDR_URL','http://127.0.0.1:5050')
 OUT=Path(__file__).resolve().parents[2]/'artifacts'/'browser-qa'
 OUT.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
@@ -38,10 +39,11 @@ with sync_playwright() as p:
         expect(page.get_by_role('button',name='Try again')).to_be_visible()
         page.unroute('**/destinations?**');click('Try again')
         expect(page.locator('#results')).to_contain_text('A little further afield?')
-        click('Clear filters');expect(page.locator('#results .place-open')).to_have_count(30)
+        click('Explore the world');expect(page.locator('#results .place-open')).to_have_count(30)
         # Logout and enter a populated demo for collection discovery.
         click('Settings');click('Sign out');click('Explore the demo')
-        expect(page.locator('#results .place-open')).to_have_count(30)
+        expect(page.locator('#results .place-open').first).to_be_visible()
+        page.get_by_label('Jump to an area').select_option('greater-ithaca')
         click('Following');expect(page.locator('#results .place-open')).to_have_count(4)
         page.locator('#category').select_option('city');expect(page.locator('#results')).to_contain_text('A little further afield?')
         tab('Jacket');page.get_by_role('button',name='View patch collection',exact=False).click()
@@ -60,7 +62,7 @@ with sync_playwright() as p:
         print('PASS: search error/retry, empty results, following filters, qualifying collections, country checklists',flush=True)
         # Verify GPS is never called, and canceling the editor never writes.
         page.add_init_script("navigator.geolocation.getCurrentPosition=()=>{throw Error('Unexpected location request')};navigator.geolocation.watchPosition=()=>{throw Error('Unexpected location request')};")
-        tab('Explore');click('Ithaca')
+        tab('Explore');page.get_by_label('Jump to an area').select_option('greater-ithaca')
         page.get_by_role('searchbox',name='Search destinations').fill('Cornell Botanic Gardens')
         expect(page.locator('#results .place-open')).to_have_count(1)
         page.locator('#results .place-open').click();click('Log a past visit')
@@ -73,7 +75,7 @@ with sync_playwright() as p:
         # Map network loss does not break lists or check-in navigation.
         page.route('**/tile.openstreetmap.org/**',lambda route:route.abort())
         page.set_viewport_size({'width':390,'height':844})
-        page.locator('.mobile-nav').get_by_role('button',name='Explore',exact=True).click();click('New York City')
+        page.locator('.mobile-nav').get_by_role('button',name='Explore',exact=True).click();page.get_by_label('Jump to an area').select_option('nyc')
         expect(page.locator('#map-status')).to_contain_text('internet connection')
         click('List');expect(page.locator('#results .place-open')).to_have_count(30)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')

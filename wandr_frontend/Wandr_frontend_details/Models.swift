@@ -57,6 +57,7 @@ struct TravelVisit: Codable, Identifiable, Equatable {
     var visitedAt: String?
     var audience: String
     var verifiedCheckin: Bool
+    var score: Double? = nil
 }
 
 struct TravelPatch: Codable, Identifiable {
@@ -90,12 +91,35 @@ struct TravelState: Codable {
         }.sorted { ($0.rankPosition ?? Int.max, $0.id) < ($1.rankPosition ?? Int.max, $1.id) }
     }
 
+    func score(for visit: TravelVisit) -> Double? {
+        guard let position = visit.rankPosition else { return nil }
+        if visit.userId != currentUser.id { return visit.score }
+        guard let category = destinations.first(where: { $0.id == visit.destinationId })?.category else { return nil }
+        let count = visits.filter { row in
+            row.sentiment == visit.sentiment && destinations.first(where: { $0.id == row.destinationId })?.category == category
+        }.count
+        guard position >= 1 && position <= count else { return nil }
+        // Integer tenths keep half-up rounding identical to the API at boundaries.
+        let low = visit.sentiment == .good ? 68 : visit.sentiment == .neutral ? 33 : 0
+        let high = visit.sentiment == .good ? 100 : visit.sentiment == .neutral ? 67 : 30
+        if count == 1 { return Double(low + high) / 20 }
+        let denominator = count - 1
+        let numerator = high * denominator - (high - low) * (position - 1)
+        return Double((2 * numerator + denominator) / (2 * denominator)) / 10
+    }
+
+    mutating func normalizeAllRankings() {
+        for category in ["city", "point_of_interest"] {
+            for sentiment in Sentiment.allCases { normalize(category: category, sentiment: sentiment) }
+        }
+    }
+
     mutating func save(_ draft: VisitSubmission, place: Place) throws {
         guard draft.expectedOrder == peers(for: place, sentiment: draft.sentiment).map(\.destinationId) else {
             throw TravelError.message("Your rankings changed. Start the comparisons again.")
         }
         guard (1...draft.expectedOrder.count + 1).contains(draft.rankPosition), draft.reviewLength <= 280,
-              ["friends", "private"].contains(draft.audience), draft.visitedAt <= Self.day(Date()) else {
+              ["public", "friends", "private"].contains(draft.audience), draft.visitedAt <= Self.day(Date()) else {
             throw TravelError.message("Check your rating, review and visit date.")
         }
         let old = visits.first { $0.destinationId == place.id }

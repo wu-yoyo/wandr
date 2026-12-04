@@ -94,7 +94,7 @@ class TravelTests(unittest.TestCase):
         self.client.put("/wishlist/1", headers=self.auth)
         for changes in ({"rank_position": True}, {"rank_position": 0}, {"rank_position": 2}, {"notes": "a" * 281},
                         {"notes": []}, {"visited_at": (date.today() + timedelta(days=1)).isoformat()},
-                        {"audience": "public"}, {"mode": "anything"}):
+                        {"audience": "everyone"}, {"mode": "anything"}):
             self.assertEqual(self.save(1, **changes).status_code, 400, changes)
         self.assertEqual(self.sync()["wishlist"], [1])
         self.assertEqual(Visit.query.count(), 0)

@@ -8,7 +8,7 @@ struct VisitEditorView: View {
     var showJacket: (() -> Void)? = nil
     @State private var sentiment: Sentiment?
     @State private var notes = ""
-    @State private var audience = "friends"
+    @State private var audience = "public"
     @State private var date = Date()
     @State private var ranking: RankingSession?
     @State private var success = false
@@ -71,7 +71,9 @@ struct VisitEditorView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Who can see this?").font(.headline)
                 VStack(spacing: 0) {
-                    audienceOption("Friends", detail: "Share your visit, opinion and review", value: "friends")
+                    audienceOption("Public", detail: "Everyone can see your visit and review", value: "public")
+                    Divider()
+                    audienceOption("Followers", detail: "Share only with people who follow you", value: "friends")
                     Divider()
                     audienceOption("Only me", detail: "Keep this rating and visit private", value: "private")
                 }.padding(.horizontal, 14).background(.white, in: RoundedRectangle(cornerRadius: 14))

@@ -26,8 +26,11 @@ import Foundation
         state.wishlist = [one.id]
         try state.save(draft(), place: one)
         precondition(state.wishlist.isEmpty)
+        precondition(state.score(for: state.visits[0]) == 8.4)
         precondition(state.patches.contains(where: \.awarded), "All rated visits earn patches")
         try state.save(draft([one.id], 1), place: two)
+        precondition(state.score(for: state.visits.first { $0.destinationId == two.id }!) == 10)
+        precondition(state.score(for: state.visits.first { $0.destinationId == one.id }!) == 6.8)
         precondition(state.peers(for: city, sentiment: .good).isEmpty, "Cities and places must stay separate")
         try state.save(draft(), place: city)
         do {
@@ -52,6 +55,16 @@ import Foundation
             preconditionFailure("The client must reject reviews the API considers too long")
         } catch {}
         precondition(!state.visits.contains { $0.destinationId == one.id })
+        // Decimal half-way scores must match the backend, even near zero.
+        for (sentiment, count, rank, expected) in [(Sentiment.bad, 21, 20, 0.2), (.neutral, 69, 46, 4.5)] {
+            var ranked = DemoData.make()
+            ranked.destinations = (1...count).map { id in var place = one; place.id = id; return place }
+            ranked.visits = (1...count).map { id in
+                TravelVisit(id: id, userId: ranked.currentUser.id, destinationId: id, sentiment: sentiment,
+                            rankPosition: id, notes: nil, visitedAt: nil, audience: "private", verifiedCheckin: false)
+            }
+            precondition(ranked.score(for: ranked.visits[rank - 1]) == expected)
+        }
         if CommandLine.arguments.count > 1 {
             let api = try JSONDecoder.travel.decode(TravelState.self, from: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1])))
             precondition(!api.destinations.isEmpty)

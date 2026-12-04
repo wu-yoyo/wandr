@@ -43,3 +43,23 @@ def upgrade_visit_policy():
             db.session.flush()
         db.session.execute(text("INSERT INTO wandr_migrations (name) VALUES (:name) ON CONFLICT (name) DO NOTHING"), {"name": key})
     db.session.commit()
+
+
+def upgrade_ranked_social():
+    """Give legacy visits contiguous ranks; preserve privacy and create social IDs."""
+    from db import Visit, Destination, User
+    from patches import award_patches
+    from social import ensure_post
+    if db.engine.dialect.name == 'sqlite': db.session.execute(text('BEGIN IMMEDIATE'))
+    key='ranked_social_v1'
+    if not db.session.execute(text('SELECT name FROM wandr_migrations WHERE name=:name'),{'name':key}).first():
+        groups={}
+        for visit in Visit.query.join(Destination).order_by(Visit.user_id,Destination.category,Visit.sentiment,Visit.rank_position.asc().nullslast(),Visit.id):
+            bucket=(visit.user_id,visit.destination.category,visit.sentiment)
+            groups[bucket]=groups.get(bucket,0)+1
+            visit.rank_position=groups[bucket]
+            ensure_post(visit)
+        db.session.flush()
+        for user in User.query.order_by(User.id).with_for_update(): award_patches(user.id)
+        db.session.execute(text('INSERT INTO wandr_migrations (name) VALUES (:name) ON CONFLICT (name) DO NOTHING'),{'name':key})
+    db.session.commit()

@@ -25,8 +25,8 @@ def save_visit(user_id, destination, data):
     if not isinstance(notes, str) or len(notes) > 280:
         raise BadRequest("Reviews must be at most 280 characters.")
     audience = data.get("audience")
-    if audience not in ("friends", "private"):
-        raise BadRequest("Choose Friends or Only me.")
+    if audience not in ("public", "friends", "private"):
+        raise BadRequest("Choose Public, Followers, or Only me.")
     try:
         visited_at = date.fromisoformat(data.get("visited_at", ""))
     except (TypeError, ValueError):
@@ -45,7 +45,8 @@ def save_visit(user_id, destination, data):
     position = data.get("rank_position")
     if type(position) is not int or not 1 <= position <= len(peers) + 1:
         raise BadRequest("A valid ranking position is required.")
-    visit = Visit.query.filter_by(user_id=user_id, destination_id=destination.id).first()
+    visit = Visit.query.filter_by(user_id=user_id, destination_id=destination.id).with_for_update().first()
+    previous = (visit.sentiment, visit.rank_position, visit.audience, visit.notes, visit.visited_at) if visit else None
     if mode == "edit" and visit is None:
         raise Conflict("This visit was removed. Refresh and log it again.")
     if visit:
@@ -66,5 +67,7 @@ def save_visit(user_id, destination, data):
     WantToGo.query.filter_by(user_id=user_id, destination_id=destination.id).delete()
     db.session.flush()
     award_patches(user_id)
+    from social import record_visit
+    record_visit(visit, previous)
     return visit
 

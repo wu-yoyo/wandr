@@ -18,30 +18,31 @@ The presentation uses `wandr_backend/instance/presentation.db`, separate from th
 
 Leave the terminal running while presenting; use Ctrl+C when finished. If the port is occupied, run `./run-demo.sh --port 5051`. To open it from a phone on the same Wi-Fi, use `./run-demo.sh --host 0.0.0.0` and your Mac's local-network address, port 5050. This is a local presentation server, not a deployed public URL.
 
-Map tiles need internet access. The app, destination catalog, rankings, and collections are served locally; lists and place pins remain usable if tiles cannot load. The browser never requests geolocation. The map follows the displayed results; zooming does not automatically expand the search area.
+Map tiles need internet access. The app, destination catalog, rankings, and collections are served locally; lists and place pins remain usable if tiles cannot load. The browser never requests geolocation. Panning and zooming automatically load the visible map area. Numbered clusters represent every matching destination in that area, independently of the 30-row list page. Tap a cluster to zoom in; overlapping destinations can be opened in a checklist. World view covers the entire catalog. The area shortcuts move the camera without locking discovery to a region.
 
 ### A short presentation walkthrough
 
-1. Open the demo and show Explore's map/list, regional chips, and full-catalog search.
+1. Open the demo and show Explore's map/list, pan/zoom discovery, World view, and full-catalog search.
 2. Search **Taughannock Falls State Park**. Choose **Check in & rate**, a sentiment, and optional review/privacy.
 3. Compare against your existing places. Try Undo, then confirm the resulting rank.
 4. Saving completes **Gorge-ous Quartet**. Open its four-place checklist and view the patch on Jacket.
-5. Show **My Places → Ranked**, **Wishlist**, and friends' shared reviews in **Activity**.
+5. Show the rank-derived scores in **My Places → Ranked**, then **Activity → Everyone / Following**. Like a post, add a comment, or share it with another traveler. Open the bell to see notifications.
 6. Reload the page to show that the data was saved. Settings can start a fresh demo for the next walkthrough.
 
 The four tabs, cream/forest palette, rating sheets, jacket, and collection layouts follow the saved Figma reference. Desktop uses a sidebar and a map/list split; mobile uses bottom navigation. Embroidered patches are represented by vector symbols, not final custom artwork.
 
 ## The travel loop
 
-- **Explore:** worldwide search, regional/category filters, pagination, interactive map, following filter, destination details, and wishlist.
-- **Visit:** choose Liked it / It was fine / Didn't like it, optional review/date, and Friends / Only me. Compare with existing visits in the same category and sentiment, then confirm. Canceling before confirmation writes nothing.
-- **My Places:** visited history, separate city/place rankings grouped by sentiment, and wishlist. Editing reranks; deleting closes gaps. A saved visit leaves the wishlist.
-- **Activity:** followed travelers' shared visits/reviews, profiles, and follow/unfollow. Private visits are excluded by the server.
+- **Explore:** worldwide search, category filters, optional area shortcuts, paginated lists, an interactive map with viewport discovery and clusters, following filter, destination details, and wishlist.
+- **Visit:** choose Liked it / It was fine / Didn't like it, optional review/date, and Public / Followers / Only me. New visits default to Public. Compare with existing visits in the same category and sentiment, then confirm. Canceling before confirmation writes nothing.
+- **My Places:** every saved visit has a rank and calculated score, with separate city/place rankings grouped by sentiment. Editing reranks; deleting closes gaps. Unvisited wishlist entries have no rank yet.
+- **Activity:** Everyone and Following feeds, profiles, likes, comments, and direct shares to another traveler's inbox or a copied post link. Public posts and interactions are visible to all signed-in accounts; followers-only and private visits retain their access restrictions.
+- **Notifications:** a persistent inbox and red unread dot for followed travelers' new rankings/rerankings, likes/comments on your posts, and shares sent to you. Checks every 15 seconds while the browser is visible and on return to the app; these are in-app notifications, not OS push alerts.
 - **Jacket:** earned patches, collection progress, destination/country checklists, qualifying-place discovery, and secret hints. Earned awards survive visit deletion.
 
 **All rated visits count toward patches, including past and private visits. No location verification is required.** Existing ranked history is backfilled once when the backend upgrades. The legacy `verified_checkin` field remains for compatibility; new self-reported visits never claim GPS verification.
 
-Cities and points of interest are separate ranking categories. Each sentiment group has its own ordered list, without artificial numeric review scores. Comparisons use binary insertion with undo. The first visit in a group still requires a sentiment and final confirmation. There is no “rank later” path.
+Cities and points of interest are separate ranking categories. Scores are derived from position within your category and sentiment: **Liked 6.8–10.0**, **Mid 3.3–6.7**, **Didn't like 0–3.0**. Two or more visits are spread evenly from the upper bound at rank 1 to the lower bound at the last rank; a lone visit uses the midpoint (8.4, 5.0, or 1.5). Scores round to one decimal and recalculate when the order changes. Comparisons use binary insertion with undo. The first visit still requires a sentiment and final confirmation. There is no “rank later” path. A one-time upgrade fills missing legacy ranks without changing their privacy.
 
 ## Run the normal API and browser app
 
@@ -60,7 +61,7 @@ Open http://127.0.0.1:5000 and create an account. The normal server disables the
 
 Open `wandr_frontend/Wandr.xcodeproj` in **Xcode 15 or newer**, choose the **Wandr** scheme and an **iOS 17+** simulator, and run. Choose **Explore the demo** for the separate, device-local fixture, or **Get started** to connect to the API. Simulator defaults to `http://127.0.0.1:5000`; use port 5050 to connect an account to the presentation server. A physical device needs your signing team and the Mac's local-network address.
 
-Native check-ins also no longer request GPS. The optional map-centering button uses location. The native offline demo persists separately and has a smaller sample catalog. **The browser is the presentation target:** the native client's full-catalog search and new collection checklists still need the same API integration, and an actual iOS build/simulator walkthrough remains unverified because full Xcode is not installed here.
+Native check-ins also no longer request GPS. The optional map-centering button uses location. The native offline demo persists separately and has a smaller sample catalog. Native My Places shows ranks and derived scores and its visit editor offers Public privacy. **The browser is the presentation target:** native full-catalog search, new collection checklists, social interactions, and the notification inbox still need the same API integration. An actual iOS build/simulator walkthrough remains unverified because full Xcode is not installed here.
 
 ## Verification
 
@@ -74,17 +75,19 @@ swiftc -module-cache-path /tmp/wandr-swift-cache \
 swiftc -frontend -parse wandr_frontend/Wandr_frontend_details/*.swift
 ```
 
-The 35 backend tests cover authentication, privacy, ranking conflicts/concurrency, visit validation, patch awards without GPS, migration backfill, catalog/checklist filters, demo isolation, and serving browser assets. Swift core tests cover 5,151 insertion positions, undo, category isolation, edits, wishlist, patches, and persistence.
+The 50 backend tests cover authentication, privacy, ranking conflicts/concurrency, position-derived score bands, public feeds, likes/comments/shares, notification ownership/read state, migration backfill, patch awards without GPS, catalog/checklist filters, complete map coverage and clustering, dateline bounds, demo isolation, and serving browser assets. Swift core tests cover 5,151 insertion positions, score recalculation, undo, category isolation, edits, wishlist, patches, and persistence.
 
 For actual Chrome browser checks, start `./run-demo.sh`, then run:
 
 ```sh
 python3 wandr_web/tests/browser_smoke.py
 python3 wandr_web/tests/browser_edges.py
+python3 wandr_web/tests/browser_map.py
+python3 wandr_web/tests/browser_social.py
 ```
 
 This requires Playwright and Chrome (both available on the development Mac). `CHROME_PATH` overrides the executable; `WANDR_URL` overrides the server URL. It creates disposable presentation accounts, clicks through the actual UI/API, checks reload persistence and responsive layouts, and saves screenshots to `artifacts/browser-qa/` (ignored by Git).
 
 ## Remaining launch work
 
-This is suitable for a local walkthrough after the checks above, not a completed production launch. A shared public link needs a hosted Flask service/database and HTTPS. Account recovery, throttling, production backups/migrations, larger feed/history pagination, and catalog/editorial review remain future work. Custom patch artwork and further visual refinement remain open. [Catalog sources, quality boundaries, and rebuild instructions](wandr_backend/catalog/README.md).
+This is suitable for a local walkthrough after the checks above, not a completed production launch. A shared public link needs a hosted Flask service/database and HTTPS. Account recovery, throttling, production backups/migrations, personal-history pagination, social moderation/reporting, and catalog/editorial review remain future work. Custom patch artwork and further visual refinement remain open. [Catalog sources, quality boundaries, and rebuild instructions](wandr_backend/catalog/README.md).

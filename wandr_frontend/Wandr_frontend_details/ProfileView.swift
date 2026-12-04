@@ -42,7 +42,7 @@ struct ProfileView: View {
                             .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(WandrStyle.sand, style: StrokeStyle(lineWidth: 1, dash: [3, 2])))
                     }
                     Text("Shared reviews").font(.title3.weight(.medium)).padding(.top, 5)
-                    let shared = (store.state?.visits ?? []).filter { $0.audience == "friends" && !($0.notes ?? "").isEmpty }
+                    let shared = (store.state?.visits ?? []).filter { $0.audience != "private" && !($0.notes ?? "").isEmpty }
                     if shared.isEmpty { Text("Your reviews will appear here when you share them with friends.").font(.subheadline).foregroundStyle(WandrStyle.muted) }
                     ForEach(shared) { visit in
                         if let place = store.place(visit.destinationId) {

@@ -2,11 +2,12 @@
 Run the presentation server first. Requires Playwright and Chrome (or CHROME_PATH).
 """
 import os
+import sys
 import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
-URL = os.getenv('WANDR_URL', 'http://127.0.0.1:5050')
+URL = sys.argv[1] if len(sys.argv)>1 else os.getenv('WANDR_URL', 'http://127.0.0.1:5050')
 OUT = Path(__file__).resolve().parents[2] / 'artifacts' / 'browser-qa'
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -89,11 +90,11 @@ with sync_playwright() as p:
         page.get_by_role('searchbox',name='Search destinations').fill('Tokyo')
         expect(page.locator('#result-info')).not_to_contain_text('Finding')
         expect(page.locator('#results .place-open').first).to_contain_text('Tokyo')
-        click('California')
+        page.get_by_label('Jump to an area').select_option('california')
         expect(page.locator('#results .place-open')).to_have_count(30)
         click('Load more places')
         expect(page.locator('#results .place-open')).to_have_count(60)
-        click('New York City')
+        page.get_by_label('Jump to an area').select_option('nyc')
         expect(page.locator('#results .place-open')).to_have_count(30)
         print('PASS: worldwide search, California pagination and NYC region',flush=True)
         page.locator('#results .place-open').first.click()
@@ -102,6 +103,7 @@ with sync_playwright() as p:
         click('Close',dialog());tab('My Places');page.locator('[data-action=place-tab][data-value=wishlist]').click()
         expect(page.locator('.place-open')).to_have_count(3)
         tab('Activity')
+        click('Following',page.locator('#main'))
         expect(page.locator('.feed-card')).to_have_count(6)
         expect(page.locator('body')).not_to_contain_text('My private note')
         click('Reviews')
@@ -121,7 +123,7 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':390,'height':844})
         snap('08-jacket-mobile')
         page.locator('.mobile-nav').get_by_role('button',name='Explore',exact=True).click()
-        click('Ithaca');click('List')
+        page.get_by_label('Jump to an area').select_option('greater-ithaca');click('List')
         expect(page.locator('#results .place-open')).to_have_count(30)
         snap('09-explore-mobile')
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), 'Mobile horizontal overflow'

@@ -52,7 +52,7 @@ struct PlaceDetailView: View {
                             }
                             HStack { SentimentPill(sentiment: visit.sentiment); Spacer(); if let rank = visit.rankPosition { Text("#\(rank) in \(visit.sentiment.groupTitle.lowercased())").font(.caption) } }
                             if let notes = visit.notes, !notes.isEmpty { Text(notes).font(.subheadline) }
-                            Label(visit.audience == "private" ? "Only you can see this visit" : "Shared with your followers", systemImage: visit.audience == "private" ? "lock" : "person.2").font(.caption).foregroundStyle(WandrStyle.muted)
+                            Label(visit.audience == "private" ? "Only you can see this visit" : visit.audience == "public" ? "Public · visible to everyone" : "Shared with your followers", systemImage: visit.audience == "private" ? "lock" : "person.2").font(.caption).foregroundStyle(WandrStyle.muted)
                             Button("Edit rating or rank again") { editor = EditorRoute(mode: "edit") }.buttonStyle(SecondaryButton())
                             if let earned = store.state?.patches.first(where: { $0.destinationId == place.id && $0.awarded }) {
                                 Button { patch = earned } label: { Label("View your patch", systemImage: "seal").frame(maxWidth: .infinity) }

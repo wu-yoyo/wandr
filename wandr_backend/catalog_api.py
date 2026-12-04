@@ -48,9 +48,68 @@ def destination_page(query=None):
     if page < 1 or per_page < 1: raise BadRequest("Page and per_page must be positive.")
     per_page = min(100, per_page)
     result = query.paginate(page=page, per_page=per_page, error_out=False)
-    return {"destinations": [d.to_dict() for d in result.items], "page": page, "per_page": per_page,
+    response = {"destinations": [d.to_dict() for d in result.items], "page": page, "per_page": per_page,
             "total": result.total, "pages": result.pages, "has_more": result.has_next,
             "prominence_note": "Population / Wikimedia coverage proxies; not measured visitor counts.", "attribution": SOURCES}
+    if request.args.get("map") == "true":
+        try:
+            zoom = int(request.args.get("zoom", ""))
+            if not 0 <= zoom <= 20: raise ValueError()
+        except ValueError:
+            raise BadRequest("Map zoom must be an integer between 0 and 20.")
+        response["map"] = map_features(query, zoom)
+    return response
+
+
+def map_features(query, zoom):
+    """Account for every matching point, independently of list pagination.
+
+    Project a slim coordinate query into a world-anchored 64-pixel grid. Dense
+    cells become counted clusters, and zooming divides them into smaller cells.
+    Adapt the grid for unusually large requested bounds to cap response features
+    at 500 without silently discarding destinations. No full destination records
+    or relationships are loaded for the points represented only by clusters.
+    """
+    rows = query.order_by(None).with_entities(Destination.id, Destination.name,
+        Destination.category, Destination.latitude, Destination.longitude).all()
+    west = float(request.args["bbox"].split(",")[0]) if request.args.get("bbox") else -180
+    world = 256 * 2 ** zoom
+    points = []
+    for row in rows:
+        longitude = row.longitude + (360 if row.longitude < west else 0)
+        latitude = max(-85.05112878, min(85.05112878, row.latitude))
+        sine = math.sin(math.radians(latitude))
+        x = (longitude + 180) / 360 * world
+        y = (0.5 - math.log((1 + sine) / (1 - sine)) / (4 * math.pi)) * world
+        points.append((row, longitude, x, y))
+    cell_size = 64
+    while True:
+        cells = {}
+        for point in points:
+            key = (math.floor(point[2] / cell_size), math.floor(point[3] / cell_size))
+            cells.setdefault(key, []).append(point)
+        if len(cells) <= 500: break
+        cell_size *= 2
+
+    def bounds(members):
+        if not members: return None
+        return [min(p[1] for p in members), min(p[0].latitude for p in members),
+                max(p[1] for p in members), max(p[0].latitude for p in members)]
+
+    features = []
+    for key, members in sorted(cells.items()):
+        if len(members) == 1:
+            row, longitude, _, _ = members[0]
+            features.append({"type": "destination", "id": row.id, "name": row.name,
+                "category": row.category, "latitude": row.latitude, "longitude": longitude, "count": 1})
+        else:
+            features.append({"type": "cluster", "id": f"{zoom}:{cell_size}:{key[0]}:{key[1]}",
+                "latitude": sum(p[0].latitude for p in members) / len(members),
+                "longitude": sum(p[1] for p in members) / len(members),
+                "count": len(members), "bounds": bounds(members)})
+    cities = sum(row.category == "city" for row in rows)
+    return {"features": features, "total": len(rows), "cities": cities, "places": len(rows) - cities,
+            "bounds": bounds(points), "zoom": zoom, "cell_size": cell_size}
 
 
 def bootstrap_catalog(referenced_ids):

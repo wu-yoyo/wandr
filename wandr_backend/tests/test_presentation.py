@@ -96,6 +96,10 @@ class PresentationTests(unittest.TestCase):
         gorge=next(p for p in rows if p['code']=='ithaca_gorge_quad')
         result=self.client.get(f"/patches/{gorge['id']}/destinations?following=true",headers=headers).json
         self.assertEqual([d['name'] for d in result['destinations']],['Taughannock Falls State Park'])
+        result=self.client.get(f"/patches/{gorge['id']}/destinations?following=true&map=true&zoom=1",headers=headers).json
+        self.assertEqual(result['map']['total'],1)
+        result=self.client.get('/following/destinations?map=true&zoom=1&per_page=1',headers=headers).json
+        self.assertEqual(sum(f['count'] for f in result['map']['features']),6)
 
 
 class VisitPolicyMigrationTests(unittest.TestCase):

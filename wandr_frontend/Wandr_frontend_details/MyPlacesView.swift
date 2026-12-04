@@ -21,7 +21,7 @@ struct MyPlacesView: View {
                             Picker("Ranking category", selection: $category) {
                                 Text("Places").tag("point_of_interest"); Text("Cities").tag("city")
                             }.pickerStyle(.segmented).padding(.bottom, 18)
-                            Text("Your favorites, in your order. Rankings stay within each rating group.").font(.caption).foregroundStyle(WandrStyle.muted).padding(.bottom, 10)
+                            Text("Scores follow your order: Liked 6.8–10, Fine 3.3–6.7, Didn’t like 0–3. A single place starts at its band’s midpoint.").font(.caption).foregroundStyle(WandrStyle.muted).padding(.bottom, 10)
                             if visits.contains(where: { store.place($0.destinationId)?.category == category }) {
                                 ForEach(Sentiment.allCases) { sentiment in
                                     VStack(alignment: .leading, spacing: 0) {
@@ -42,7 +42,7 @@ struct MyPlacesView: View {
                             if visits.isEmpty { empty("Every place has a story", message: "Check in somewhere new or log a past visit. Rate it to make it part of your travel story.") }
                             ForEach(visits) { visit in
                                 if let place = store.place(visit.destinationId) {
-                                    PlaceRow(place: place, subtitle: "Visited · \(visit.visitedAt ?? "")") { selected = place }; Divider()
+                                    PlaceRow(place: place, subtitle: "Visited · \(visit.visitedAt ?? "")", rank: visit.rankPosition) { selected = place }; Divider()
                                 }
                             }
                         }

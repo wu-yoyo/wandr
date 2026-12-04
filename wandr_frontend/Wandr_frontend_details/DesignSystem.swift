@@ -119,6 +119,9 @@ struct PlaceRow: View {
                     Spacer(minLength: 0)
                 }.contentShape(Rectangle())
             }.buttonStyle(.plain)
+            if let visit = store.visit(place.id), let score = store.state?.score(for: visit) {
+                Text(String(format: "%.1f", score)).font(.headline).foregroundStyle(WandrStyle.green).padding(10).background(WandrStyle.green.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
+            }
             if store.visit(place.id) == nil {
                 Button { Task { await store.toggleWishlist(place) } } label: {
                     Image(systemName: store.state?.wishlist.contains(place.id) == true ? "bookmark.fill" : "bookmark").font(.title3).frame(width: 44, height: 44)

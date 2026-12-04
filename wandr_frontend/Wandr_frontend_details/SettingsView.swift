@@ -15,7 +15,7 @@ struct SettingsView: View {
                 }
                 Section("Visits & ratings") {
                     Text("Every visit needs a rating. Compare cities with cities and places with places, within Liked it, It was fine, or Didn’t like it.")
-                    Text("Every rated visit counts toward patches, including past and private visits. Choose Friends or Only me for each visit.")
+                    Text("Every rated visit counts toward patches, including past and private visits. Choose Public, Followers, or Only me for each visit.")
                     Button("Map location permissions") { if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) } }
                 }.font(.subheadline)
                 if store.isDemo {

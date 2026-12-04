@@ -72,6 +72,58 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue(result['catalog']['has_more'])
         self.assertEqual(result['catalog']['total'],309)
 
+    def test_map_represents_all_matches_independently_of_list_pagination(self):
+        first = self.client.get('/destinations?map=true&zoom=1&per_page=1').json
+        second = self.client.get('/destinations?map=true&zoom=1&per_page=1&page=2').json
+        self.assertEqual(len(first['destinations']), 1)
+        self.assertEqual(first['map'], second['map'])
+        self.assertEqual(sum(f['count'] for f in first['map']['features']), 4)
+        self.assertEqual(first['map']['places'], 4)
+        self.assertEqual(first['map']['cities'], 0)
+
+    def test_map_zoom_splits_clusters_and_viewport_filters_points(self):
+        db.session.add(Destination(name='Nearby trail',category='point_of_interest',country='United States',
+            latitude=42.46,longitude=-76.48))
+        db.session.commit()
+        query='/destinations?map=true&bbox=-77,42,-76,43&zoom='
+        overview=self.client.get(query+'5').json['map']
+        detail=self.client.get(query+'18').json['map']
+        self.assertEqual(overview['total'], 2)
+        self.assertEqual(sum(f['count'] for f in overview['features']), 2)
+        self.assertEqual(len(overview['features']), 1)
+        self.assertEqual(len(detail['features']), 2)
+        self.assertTrue(all(f['type']=='destination' for f in detail['features']))
+        empty=self.client.get('/destinations?map=true&zoom=8&bbox=0,0,1,1').json['map']
+        self.assertEqual(empty['features'], [])
+        self.assertIsNone(empty['bounds'])
+
+    def test_map_filters_and_validation_share_the_list_contract(self):
+        result=self.client.get('/destinations?map=true&zoom=3&country=FR&q=musee').json
+        self.assertEqual(result['map']['total'],result['total'])
+        self.assertEqual(result['map']['features'][0]['id'],3)
+        for zoom in ('', 'nan', '1.5', '-1', '21'):
+            self.assertEqual(self.client.get('/destinations?map=true&zoom='+zoom).status_code,400)
+
+    def test_map_handles_dateline_and_poles_without_losing_points(self):
+        for lat,lon in ((0,179.9),(0,-179.9),(90,180),(-90,-180)):
+            db.session.add(Destination(name='Edge',category='city',latitude=lat,longitude=lon))
+        db.session.commit()
+        result=self.client.get('/destinations?map=true&zoom=2&bbox=170,-90,-170,90').json['map']
+        self.assertEqual(result['total'],4)
+        self.assertEqual(sum(f['count'] for f in result['features']),4)
+        self.assertGreaterEqual(result['bounds'][0],170)
+        self.assertLessEqual(result['bounds'][2],190)
+        self.assertEqual(result['cities'],4)
+
+    def test_map_output_is_bounded_without_silently_dropping_destinations(self):
+        for i in range(600):
+            db.session.add(Destination(name=f'Point {i}',category='city',latitude=-70+(i//30)*7,longitude=-175+(i%30)*12))
+        db.session.commit()
+        result=self.client.get('/destinations?map=true&zoom=18&per_page=1').json
+        self.assertEqual(result['map']['total'],604)
+        self.assertEqual(sum(f['count'] for f in result['map']['features']),604)
+        self.assertLessEqual(len(result['map']['features']),500)
+
     def test_destination_set_and_private_rated_visits_count_once(self):
         self.badge('two_places','destination_set',{'members':['wikidata:Q1','wikidata:Q2']},2)
         one=self.visit(1);self.visit(2,verified=False);db.session.commit()

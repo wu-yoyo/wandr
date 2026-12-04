@@ -25,7 +25,7 @@ The old `POST /users` is a registration alias and now requires a password. Legac
 {
   "sentiment": "good",
   "notes": "A peaceful afternoon walk.",
-  "audience": "friends",
+  "audience": "public",
   "visited_at": "2026-12-02",
   "mode": "past",
   "rank_position": 2,
@@ -33,7 +33,7 @@ The old `POST /users` is a registration alias and now requires a password. Legac
 }
 ```
 
-Sentiments: `good`, `neutral`, `bad`. Audiences: `friends`, `private`. Modes: `past`, `checkin`, `edit`. Reviews are optional and limited to 280 Unicode code points. Dates cannot be in the future.
+Sentiments: `good`, `neutral`, `bad`. Audiences: `public` (all signed-in accounts), `friends` (followers), `private` (owner only). Modes: `past`, `checkin`, `edit`. Reviews are optional and limited to 280 Unicode code points. Dates cannot be in the future.
 
 `expected_order` contains the ordered **destination IDs** in your same category/sentiment group, excluding the destination being saved. `rank_position` is the final one-based insertion position after pairwise comparisons, between 1 and group size + 1. For the first item use `expected_order: []` and position 1. Missing sentiment or ranking fields returns 400; outdated group order returns 409. The client must refresh and restart comparisons on conflict. An edit of a removed visit returns 409.
 
@@ -45,13 +45,31 @@ Check-ins are self-reported. `mode: "checkin"` uses the same required rating/com
 
 `PUT /wishlist/<destination_id>` saves an unvisited place; `DELETE` removes it. Both are idempotent. Visited places cannot be wishlisted.
 
-`PUT /following/<user_id>` follows a traveler; `DELETE` unfollows. Activity only includes `audience=friends` visits from followed accounts. Changing a visit to private immediately removes it from other accounts’ next sync. Private notes and private check-ins are not used to populate a friend's jacket.
+`PUT /following/<user_id>` follows a traveler; `DELETE` unfollows. The compatibility `/sync` activity includes public and followers-only visits from followed accounts. Changing a visit to private removes it from other accounts' subsequent API responses, including old post links, comments, and notifications.
+
+## Ranked posts and notifications
+
+Own visits and social posts expose `score`, `group_size`, and `post_id`. Scores use the author's full category/sentiment group, including private visits: good 6.8–10, neutral 3.3–6.7, bad 0–3. For a group of size `n > 1`, `score = high - (high - low) * (rank - 1) / (n - 1)`; singletons use the midpoint. Values round half-up to one decimal and are computed on read, so inserts, rerankings, sentiment changes and deletion cannot leave stale stored scores.
+
+All social endpoints require authentication and check the underlying visit's current visibility:
+
+- `GET /feed?scope=all|following&reviews=true&page=1&per_page=30` — paginated posts ordered by latest edit; public discovery or followed travelers. Private visits are excluded.
+- `GET /people/<id>/posts` — shared profile and paginated posts.
+- `GET /posts/<id>` — author, scored visit, counts, and viewer's liked state.
+- `PUT /posts/<id>/like`, `DELETE /posts/<id>/like` — idempotent like/unlike; repeated likes do not spam notifications.
+- `GET /posts/<id>/comments`, `POST /posts/<id>/comments` with `{ "text": "..." }` — paginated comments, 1–1,000 characters.
+- `DELETE /posts/<id>/comments/<comment_id>` — comment author or post owner only.
+- `POST /posts/<id>/shares` with `{ "recipient_id": 123 }` — one persistent share per post/sender/recipient; recipient must have access. This is an in-app share, not external messaging. Browser links use `/?post=<id>` and open after authentication.
+- `GET /notifications` — paginated inbox, unread count, latest visible notification ID. Ranking events notify followers; likes/comments notify the post owner; shares notify their recipient. No self-notifications.
+- `PUT /notifications/read` with `{ "ids": [1, 2] }` or `{ "through_id": 42 }` — marks only the current user's specified notifications; later arrivals remain unread.
+
+New browser/native visits default to public; existing privacy is preserved. Interactions and counts are visible to every viewer allowed to see the post. `VisitPost` has one row per current visit, with `PostLike`, `PostReply`, `PostShare`, and `Notification` rows cascading on deletion. Browser notification polling runs every 15 seconds while visible and when returning to the app; OS push is not implemented.
 
 ## Patches and schema
 
-`Badge` definitions are independent of destination records. Starter rules: `destination` (rule value is a destination ID), `total_visits`, `subtype_visits`, `state_visits`. New collection rules: `destination_set`, `country_set`, `visit_count`, `distinct_countries`, `distinct_continents`, with validated JSON definitions and immutable published membership. **Rated visits** with completed rankings advance patch progress, including past and private visits. Legacy unranked rows do not count until rated. `UserBadge` persists earned awards, including when a visit is later deleted. Existing `Post`/`Comment` models remain available but this UI's feed is derived from shared visits; editing privacy cannot leave stale public posts exposed through the feed.
+`Badge` definitions are independent of destination records. Starter rules: `destination` (rule value is a destination ID), `total_visits`, `subtype_visits`, `state_visits`. New collection rules: `destination_set`, `country_set`, `visit_count`, `distinct_countries`, `distinct_continents`, with validated JSON definitions and immutable published membership. **Rated visits** with completed rankings advance patch progress, including past and private visits. `UserBadge` persists earned awards, including when a visit is later deleted. Legacy `Post`/`Comment` tables remain intact; the new social endpoints use ranked visit posts.
 
-`migrations.upgrade()` adds password hashes, visit privacy, check-in status, and session storage to the original schema without deleting data. Existing visits default to private and unverified. Legacy null ranks are retained for compatibility and normalized when their group is next edited; new API writes always require ranks. `upgrade_visit_policy()` performs a one-time award backfill for existing ranked visits, without modifying historical verification flags. This migration is intentionally limited to the known original schema, not a general migration framework.
+`migrations.upgrade()` adds password hashes, visit privacy, check-in status, and session storage to the original schema without deleting data. Existing visits default to private and unverified. `upgrade_visit_policy()` performs a one-time award backfill for existing ranked visits, without modifying historical verification flags. `upgrade_ranked_social()` normalizes every legacy category/sentiment group, preserves existing order with ID tie-breaking, appends null ranks, backfills visit posts and eligible awards, and records a one-time marker. It does not change privacy or generate historical notifications. New API writes always require ranks. These upgrades target the known original schema; they are not a general migration framework.
 
 ## Tests and deployment boundaries
 
@@ -59,7 +77,7 @@ Check-ins are self-reported. `mode: "checkin"` uses the same required rating/com
 python -m unittest discover -s tests -v
 ```
 
-Tests use temporary databases and do not alter the checked-in database. Production deployment still needs HTTPS, request throttling, account recovery, operational migrations/backups, and further feed/personal-history pagination. Use a production WSGI server rather than Flask's development server.
+Tests use temporary databases and do not alter the checked-in database. Production deployment still needs HTTPS, request throttling, account recovery, operational migrations/backups, personal-history pagination, and moderation/reporting. Use a production WSGI server rather than Flask's development server.
 
 
 ## Destination catalog and collection challenges
@@ -76,6 +94,8 @@ See [catalog/README.md](catalog/README.md) for data selection, attribution, qual
 - `GET /patches?series=greater-ithaca&earned=true&page=1&per_page=30` — authenticated paginated progress.
 - `GET /patches/<id>` — authenticated checklist, matched members and destination/country details. Secret requirements remain hidden until earned.
 - `GET /patches/<id>/destinations` — authenticated paginated qualifying destinations, including combined filters and fixed collection membership. Add `following=true` for followed travelers’ shared visits. Locked secrets return 404.
+
+Map clients add `map=true&zoom=<0..20>` to the destination, following-destination, or patch-destination endpoints, with the current `bbox`. The normal list remains paginated. The additional `map` object includes all matching destinations as individual pins or counted clusters, plus exact total/city/place counts and result bounds. Cluster counts sum to the full matching total; list pagination never drops map destinations. A 64-pixel grid in Web Mercator splits as zoom increases. For oversized bounds the grid adapts to return at most 500 features without losing counts. The current implementation reads slim coordinate rows for the matching viewport; a future catalog of millions will need database spatial aggregation/indexing. Global text searches can omit `bbox`, fit the returned bounds, then query the visible area at the new zoom. Longitudes in returned bounds can exceed 180 to keep dateline-crossing results contiguous.
 
 `prominence` is a discovery proxy based on population or Wikimedia coverage, not measured tourism popularity. Geographic imported destinations expose `catalog_key`, country code, regions, source URL/license, prominence basis and review status. Source credits must remain visible in clients.
 
