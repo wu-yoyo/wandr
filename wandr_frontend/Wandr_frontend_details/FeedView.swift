@@ -2,70 +2,192 @@ import SwiftUI
 
 struct FeedView: View {
     @EnvironmentObject var store: AppStore
+    @State private var scope = "all"
     @State private var reviewsOnly = false
     @State private var settings = false
     @State private var people = false
-    @State private var selected: Place?
-    @State private var traveler: Traveler?
-    @State private var review: TravelVisit?
-    private var activity: [TravelVisit] { store.visibleActivity.filter { !reviewsOnly || !($0.notes ?? "").isEmpty } }
-
     var body: some View {
         NavigationStack {
-            VStack(spacing: 16) {
+            VStack(spacing: 12) {
                 ScreenHeading(eyebrow: "Better with your people", title: "Activity") { settings = true }.padding(.horizontal, 20)
-                Picker("Activity type", selection: $reviewsOnly) { Text("All activity").tag(false); Text("Reviews").tag(true) }.pickerStyle(.segmented).padding(.horizontal, 20)
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 16) {
-                        Button { store.exploreFollowing = true; store.tab = 0 } label: {
-                            HStack { Image(systemName: "map"); Text("Explore places from people you follow").font(.subheadline.weight(.semibold)); Spacer(); Image(systemName: "arrow.up.right") }.padding(16).background(WandrStyle.green.opacity(0.07), in: RoundedRectangle(cornerRadius: 14))
-                        }
-                        if activity.isEmpty {
-                            EmptyState(symbol: "person.2", title: reviewsOnly ? "No reviews yet" : "Travel is better together", message: "Follow people you know to discover their favorite places and shared travel stories.", actionTitle: "Find people") { people = true }
-                        }
-                        ForEach(activity) { visit in
-                            if let place = store.place(visit.destinationId), let author = store.traveler(visit.userId) {
-                                VStack(alignment: .leading, spacing: 14) {
-                                    HStack {
-                                        Button { traveler = author } label: {
-                                            HStack(spacing: 10) { Avatar(traveler: author); VStack(alignment: .leading, spacing: 3) { Text(author.name).font(.subheadline.weight(.semibold)); Text("shared a rated visit").font(.caption).foregroundStyle(WandrStyle.muted) } }
-                                        }.buttonStyle(.plain)
-                                        Spacer()
-                                    }
-                                    Button { selected = place } label: {
-                                        HStack(spacing: 12) {
-                                            PatchEmblem(symbol: place.symbol, earned: true, size: 54)
-                                            VStack(alignment: .leading, spacing: 6) { Text(place.name).font(.headline).multilineTextAlignment(.leading); SentimentPill(sentiment: visit.sentiment) }
-                                            Spacer(); Image(systemName: "chevron.right").font(.caption)
-                                        }
-                                    }.buttonStyle(.plain)
-                                    if let notes = visit.notes, !notes.isEmpty {
-                                        Button { review = visit } label: { Text("“\(notes)”").font(.subheadline).foregroundStyle(WandrStyle.muted).lineSpacing(3).multilineTextAlignment(.leading) }.buttonStyle(.plain)
-                                    }
-                                    HStack {
-                                        Text(visit.visitedAt ?? "").font(.caption2).foregroundStyle(WandrStyle.muted)
-                                        Spacer()
-                                        if store.visit(place.id) == nil {
-                                            Button { Task { await store.toggleWishlist(place) } } label: { Label(store.state?.wishlist.contains(place.id) == true ? "Saved" : "Want to go", systemImage: store.state?.wishlist.contains(place.id) == true ? "bookmark.fill" : "bookmark").font(.caption.weight(.semibold)) }.disabled(store.busy)
-                                        }
-                                    }
-                                }.card()
-                            }
-                        }
-                        if !activity.isEmpty { Button("Find more travelers") { people = true }.buttonStyle(SecondaryButton()) }
-                    }.padding(.horizontal, 20).padding(.bottom, 24)
-                }.refreshable { await store.refresh() }
+                Picker("Audience", selection: $scope) { Text("Everyone").tag("all"); Text("Following").tag("following") }.pickerStyle(.segmented).padding(.horizontal, 20)
+                HStack {
+                    Toggle("Reviews only", isOn: $reviewsOnly).fixedSize()
+                    Spacer()
+                    Button { people = true } label: { Label("Find people", systemImage: "person.badge.plus") }
+                }.font(.caption).padding(.horizontal, 20)
+                PostListView(scope: scope, reviewsOnly: reviewsOnly)
             }.wandrCanvas().toolbar(.hidden, for: .navigationBar)
                 .sheet(isPresented: $settings) { SettingsView() }
                 .sheet(isPresented: $people) { PeopleView() }
-                .sheet(item: $selected) { PlaceDetailView(place: $0) }
-                .sheet(item: $traveler) { TravelerProfileView(traveler: $0) }
-                .sheet(item: $review) { SharedReviewView(visit: $0) }
         }
     }
 }
 
+struct PostListView: View {
+    @EnvironmentObject var store: AppStore
+    var scope = "all"
+    var reviewsOnly = false
+    var personID: Int? = nil
+    @State private var ids: [Int] = []
+    @State private var page = 0
+    @State private var hasMore = false
+    @State private var loading = false
+    @State private var error: String?
+    @State private var generation = UUID()
+    @State private var selected: PostRoute?
+    private var key: String { "\(scope)|\(reviewsOnly)|\(personID ?? 0)|\(store.state?.following ?? [])|\(store.state?.visits ?? [])" }
+    var body: some View {
+        ScrollView {
+            LazyVStack(spacing: 16) {
+                if store.isDemo { Text("Offline sample. Likes and comments stay on this device.").font(.caption).foregroundStyle(WandrStyle.muted) }
+                if personID == nil {
+                    Button { store.exploreFollowing = true; store.tab = 0 } label: {
+                        Label("Explore places from people you follow", systemImage: "map").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(14).background(WandrStyle.green.opacity(0.07), in: RoundedRectangle(cornerRadius: 14))
+                    }
+                }
+                if let error { Text(error).font(.subheadline).foregroundStyle(.red); Button("Try again") { Task { await load() } } }
+                ForEach(ids, id: \.self) { id in
+                    if let post = store.posts[id] { PostCard(post: post) { selected = PostRoute(id: id) } }
+                }
+                if loading { ProgressView("Loading visits…") }
+                if !loading && ids.isEmpty && error == nil { Text("No shared visits yet. Find travelers to follow, or share your first rated visit.").foregroundStyle(WandrStyle.muted).padding(.vertical, 30) }
+                if hasMore { Button("Load more visits") { Task { await load(more: true) } }.buttonStyle(SecondaryButton()).disabled(loading) }
+            }.padding(20)
+        }.refreshable { await store.refresh(); await load() }
+            .task(id: key) { await load() }
+            .sheet(item: $selected, onDismiss: { Task { await load() } }) { PostDetailView(postID: $0.id) }
+    }
+    private func load(more: Bool = false) async {
+        if more && loading { return }
+        let request = UUID(); generation = request; let requestKey = key
+        loading = true; error = nil
+        if !more { ids = [] }
+        defer { if generation == request { loading = false } }
+        do {
+            let result = try await store.feed(scope: scope, reviews: reviewsOnly, page: more ? page + 1 : 1, personID: personID)
+            try Task.checkCancellation()
+            guard generation == request, key == requestKey else { return }
+            ids = more ? ids + result.posts.map(\.id).filter { !ids.contains($0) } : result.posts.map(\.id)
+            page = result.page; hasMore = result.hasMore
+        } catch is CancellationError { }
+        catch { if generation == request && key == requestKey { self.error = error.localizedDescription } }
+    }
+}
+
+struct PostCard: View {
+    @EnvironmentObject var store: AppStore
+    var post: TravelPost
+    var open: () -> Void
+    @State private var person: Traveler?
+    @State private var place: Place?
+    @State private var sharing = false
+    @State private var liking = false
+    @State private var error: String?
+    private var destination: Place? { post.visit.destination ?? store.place(post.visit.destinationId) }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Button { person = post.author } label: {
+                HStack(spacing: 10) {
+                    Avatar(traveler: post.author)
+                    VStack(alignment: .leading, spacing: 3) { Text(post.author.name).font(.subheadline.weight(.semibold)); Text("shared a rated visit · \(post.visit.visitedAt ?? "")").font(.caption).foregroundStyle(WandrStyle.muted) }
+                    Spacer()
+                }
+            }.buttonStyle(.plain)
+            Button { place = destination } label: {
+                HStack(spacing: 12) {
+                    PatchEmblem(symbol: destination?.symbol ?? "mappin", size: 48)
+                    VStack(alignment: .leading, spacing: 6) { Text(destination?.name ?? "Travel memory").font(.headline); SentimentPill(sentiment: post.visit.sentiment) }
+                    Spacer()
+                    if let score = post.visit.score { Text(String(format: "%.1f", score)).font(.title2.bold()).foregroundStyle(WandrStyle.green) }
+                }.multilineTextAlignment(.leading)
+            }.buttonStyle(.plain)
+            if let notes = post.visit.notes, !notes.isEmpty { Button(action: open) { Text(notes).font(.subheadline).foregroundStyle(WandrStyle.muted).multilineTextAlignment(.leading).lineLimit(5) }.buttonStyle(.plain) }
+            HStack(spacing: 20) {
+                Button {
+                    Task {
+                        liking = true; defer { liking = false }
+                        do { try await store.like(post) } catch { self.error = error.localizedDescription }
+                    }
+                } label: { Label("\(post.likeCount)", systemImage: post.liked ? "heart.fill" : "heart") }.disabled(liking).accessibilityLabel("\(post.liked ? "Unlike" : "Like") · \(post.likeCount) likes")
+                Button(action: open) { Label("\(post.commentCount)", systemImage: "bubble.right") }.accessibilityLabel("Open \(post.commentCount) comments")
+                Button { sharing = true } label: { Label("Share", systemImage: "square.and.arrow.up") }.disabled(store.isDemo)
+                Spacer(minLength: 0)
+                if let destination, store.visit(destination.id) == nil {
+                    Button { Task { await store.toggleWishlist(destination) } } label: { Image(systemName: store.state?.wishlist.contains(destination.id) == true ? "bookmark.fill" : "bookmark") }.disabled(store.busy).accessibilityLabel("Save to wishlist")
+                }
+            }.font(.subheadline)
+            if let error { Text(error).font(.caption).foregroundStyle(.red) }
+        }.card()
+            .sheet(item: $person) { TravelerProfileView(traveler: $0) }
+            .sheet(item: $place) { PlaceDetailView(place: $0) }
+            .sheet(isPresented: $sharing) { SharePostView(postID: post.id) }
+    }
+}
+
+struct TravelerProfileView: View {
+    @EnvironmentObject var store: AppStore
+    @Environment(\.dismiss) private var dismiss
+    let traveler: Traveler
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 12) {
+                HStack(spacing: 14) { Avatar(traveler: traveler, size: 56); VStack(alignment: .leading) { Text(traveler.name).font(.title2); Text("@\(traveler.username)").font(.subheadline).foregroundStyle(WandrStyle.muted) }; Spacer() }.padding(.horizontal, 20)
+                if traveler.id != store.state?.currentUser.id {
+                    Button(store.state?.following.contains(traveler.id) == true ? "Following · Unfollow" : "Follow") { Task { await store.toggleFollow(traveler) } }.buttonStyle(SecondaryButton()).disabled(store.busy).padding(.horizontal, 20)
+                }
+                PostListView(personID: traveler.id)
+            }.wandrCanvas().navigationTitle("Traveler").navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }
+    }
+}
+
+struct PeopleView: View {
+    @EnvironmentObject var store: AppStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var people: [Traveler] = []
+    @State private var selected: Traveler?
+    @State private var query = ""
+    @State private var loading = false
+    @State private var error: String?
+    var body: some View {
+        NavigationStack {
+            List {
+                if loading { ProgressView("Finding travelers…") }
+                if let error { Text(error).foregroundStyle(.red); Button("Try again") { Task { await load() } } }
+                ForEach(people) { person in
+                    HStack {
+                        Button { selected = person } label: { HStack { Avatar(traveler: person); VStack(alignment: .leading) { Text(person.name); Text("@\(person.username)").font(.caption).foregroundStyle(.secondary) } } }.buttonStyle(.plain)
+                        Spacer()
+                        Button(store.state?.following.contains(person.id) == true ? "Following" : "Follow") { Task { await store.toggleFollow(person) } }.buttonStyle(.bordered).disabled(store.busy)
+                    }.padding(.vertical, 5).listRowBackground(Color.white.opacity(0.7))
+                }
+                if !loading && people.isEmpty && error == nil { Text("No travelers found. Try another username.").foregroundStyle(.secondary) }
+            }.searchable(text: $query, prompt: "Search usernames").scrollContentBackground(.hidden).wandrCanvas()
+                .navigationTitle("Find your people").navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+                .task(id: query) { do { try await Task.sleep(for: .milliseconds(250)); await load() } catch {} }
+                .sheet(item: $selected) { TravelerProfileView(traveler: $0) }
+        }
+    }
+    private func load() async {
+        let search = query; loading = true; error = nil
+        defer { if search == query { loading = false } }
+        do { let result = try await store.discoverPeople(query: search); try Task.checkCancellation(); if search == query { people = result } }
+        catch is CancellationError {} catch { if search == query { self.error = error.localizedDescription } }
+    }
+}
+
 struct SharedReviewView: View {
+    @EnvironmentObject var store: AppStore
+    let visit: TravelVisit
+    var body: some View {
+        if let id = visit.postId ?? (store.isDemo ? visit.userId * 1_000_000 + visit.id : nil) { PostDetailView(postID: id) }
+        else { LegacySharedReviewView(visit: visit) }
+    }
+}
+struct LegacySharedReviewView: View {
     @EnvironmentObject var store: AppStore
     @Environment(\.dismiss) private var dismiss
     let visit: TravelVisit
@@ -81,67 +203,5 @@ struct SharedReviewView: View {
             }.wandrCanvas().navigationTitle("Shared review").navigationBarTitleDisplayMode(.inline)
                 .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }.presentationDetents([.medium, .large]).presentationDragIndicator(.visible)
-    }
-}
-
-struct TravelerProfileView: View {
-    @EnvironmentObject var store: AppStore
-    @Environment(\.dismiss) private var dismiss
-    let traveler: Traveler
-    @State private var place: Place?
-    private var visits: [TravelVisit] { store.visibleActivity.filter { $0.userId == traveler.id } }
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    HStack(spacing: 14) { Avatar(traveler: traveler, size: 62); VStack(alignment: .leading, spacing: 4) { Text(traveler.name).font(.title2); Text("@\(traveler.username)").font(.subheadline).foregroundStyle(WandrStyle.muted) } }
-                    Button(store.state?.following.contains(traveler.id) == true ? "Following · Unfollow" : "Follow") { Task { await store.toggleFollow(traveler) } }.buttonStyle(SecondaryButton()).disabled(store.busy)
-                    JacketIllustration(symbols: visits.compactMap { store.place($0.destinationId)?.symbol })
-                    Text("Shared visits").font(.title3.weight(.medium))
-                    if visits.isEmpty { Text("No shared visits to show. Follow this traveler to see their shared activity.").font(.subheadline).foregroundStyle(WandrStyle.muted) }
-                    ForEach(visits) { visit in
-                        if let destination = store.place(visit.destinationId) {
-                            Button { place = destination } label: {
-                                VStack(alignment: .leading, spacing: 10) { Text(destination.name).font(.headline); SentimentPill(sentiment: visit.sentiment); if let notes = visit.notes, !notes.isEmpty { Text(notes).font(.subheadline).foregroundStyle(WandrStyle.muted) } }.frame(maxWidth: .infinity, alignment: .leading).card()
-                            }.buttonStyle(.plain)
-                        }
-                    }
-                }.padding(20)
-            }.wandrCanvas().navigationTitle("Traveler").navigationBarTitleDisplayMode(.inline)
-                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
-                .sheet(item: $place) { PlaceDetailView(place: $0) }
-        }
-    }
-}
-
-struct PeopleView: View {
-    @EnvironmentObject var store: AppStore
-    @Environment(\.dismiss) private var dismiss
-    @State private var people: [Traveler] = []
-    @State private var query = ""
-    @State private var loading = true
-    @State private var error: String?
-    var body: some View {
-        NavigationStack {
-            List {
-                if loading { ProgressView("Finding travelers…") }
-                if let error { Text(error).foregroundStyle(.red); Button("Try again") { Task { await load() } } }
-                ForEach(people.filter { query.isEmpty || "\($0.name) \($0.username)".localizedCaseInsensitiveContains(query) }) { person in
-                    HStack {
-                        Avatar(traveler: person)
-                        VStack(alignment: .leading) { Text(person.name).font(.subheadline.weight(.semibold)); Text("@\(person.username)").font(.caption).foregroundStyle(.secondary) }
-                        Spacer()
-                        Button(store.state?.following.contains(person.id) == true ? "Following" : "Follow") { Task { await store.toggleFollow(person) } }.buttonStyle(.bordered).disabled(store.busy)
-                    }.padding(.vertical, 5).listRowBackground(Color.white.opacity(0.7))
-                }
-                if !loading && people.isEmpty && error == nil { Text("No other travelers yet. Create another account to start sharing places.").foregroundStyle(.secondary) }
-            }.searchable(text: $query, prompt: "Find people").scrollContentBackground(.hidden).wandrCanvas()
-                .navigationTitle("Find your people").navigationBarTitleDisplayMode(.inline)
-                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }.task { await load() }
-        }
-    }
-    private func load() async {
-        loading = true; error = nil; defer { loading = false }
-        do { people = try await store.discoverPeople() } catch { self.error = error.localizedDescription }
     }
 }

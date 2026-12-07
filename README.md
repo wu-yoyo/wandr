@@ -59,9 +59,19 @@ Open http://127.0.0.1:5000 and create an account. The normal server disables the
 
 ## Run the iPhone app
 
-Open `wandr_frontend/Wandr.xcodeproj` in **Xcode 15 or newer**, choose the **Wandr** scheme and an **iOS 17+** simulator, and run. Choose **Explore the demo** for the separate, device-local fixture, or **Get started** to connect to the API. Simulator defaults to `http://127.0.0.1:5000`; use port 5050 to connect an account to the presentation server. A physical device needs your signing team and the Mac's local-network address.
+Open `wandr_frontend/Wandr.xcodeproj` in **Xcode 15 or newer**, choose the **Wandr** scheme and an **iOS 17+** simulator, and run. Choose **Try the offline demo** for the separate, device-local fixture, or **Start your journey / Sign in** to connect to the API. Simulator defaults to `http://127.0.0.1:5000`; use port 5050 to connect an account to the presentation server. A physical device needs your signing team and the Mac's local-network address.
 
-Native check-ins also no longer request GPS. The optional map-centering button uses location. The native offline demo persists separately and has a smaller sample catalog. Native My Places shows ranks and derived scores and its visit editor offers Public privacy. **The browser is the presentation target:** native full-catalog search, new collection checklists, social interactions, and the notification inbox still need the same API integration. An actual iOS build/simulator walkthrough remains unverified because full Xcode is not installed here.
+The native app now uses the same catalog and social endpoints as the website:
+
+- **Explore:** worldwide text search, World view, Jump to Ithaca/NYC/California, city/place and Following filters, viewport-based clustered maps, and paginated lists. Search opens a worldwide results list; the map and non-search lists browse the current area. Tapping clusters zooms in; overlapping pins can be browsed as a list.
+- **Activity:** Everyone/Following feeds, reviews filter, searchable travelers and profiles, likes, paginated comments, comment deletion, direct shares to inboxes, and system sharing of web post links. Privacy is enforced by the backend.
+- **Notifications:** an inbox, explicit Mark read, and a red unread dot. Polls every 15 seconds while active and when returning to the app; no OS push notifications.
+- **Collections and Jacket:** a dedicated Collections tab, series/earned filters, secret hints, destination/country checklists, qualifying-place maps, tappable jacket patches, and progress. My Places retains mandatory comparisons and position-derived scores.
+- **Account:** Keychain sign-in, remembered server address, and the same persisted visits/wishlist/rankings as the web when using the same account **and backend URL**.
+
+Check-ins do not request GPS; only optional map centering uses location. The offline demo remains a small, separate device-local sample. Its visits, likes, and comments persist locally; live sharing, notifications, and the full catalog require signing in. A native Share link opens the web post; Universal Links into the iOS app are not configured.
+
+**Validation limit:** full Xcode is not installed on this machine. Swift core/API/network tests and source parsing have been run, but the final iOS build and simulator/device walkthrough still need Xcode. Before presenting: build the Wandr scheme, sign in against the running backend, search for Tokyo, pan/zoom and use Jump to, rate a visit, then verify it after relaunch. With a second account, check a public post’s likes/comments/share and the first account’s unread inbox. Open a collection and its checklist/map. Test both a phone-sized screen and keyboard dismissal.
 
 ## Verification
 
@@ -69,11 +79,33 @@ Native check-ins also no longer request GPS. The optional map-centering button u
 wandr_backend/.venv/bin/python -m unittest discover -s wandr_backend/tests -v
 swiftc -module-cache-path /tmp/wandr-swift-cache \
   wandr_frontend/Wandr_frontend_details/Models.swift \
+  wandr_frontend/Wandr_frontend_details/DiscoveryModels.swift \
   wandr_frontend/Wandr_frontend_details/DemoData.swift \
   wandr_frontend/Tests/TravelCoreTests.swift -o /tmp/wandr-core-tests
 /tmp/wandr-core-tests
 swiftc -frontend -parse wandr_frontend/Wandr_frontend_details/*.swift
 ```
+
+Native API contracts use a **temporary in-memory backend** with the bundled catalog; they do not modify your saved databases:
+
+```sh
+wandr_backend/.venv/bin/python -B wandr_frontend/Tests/export_api_fixtures.py /tmp/wandr-native-fixtures
+swiftc -module-cache-path /tmp/wandr-swift-cache \
+  wandr_frontend/Wandr_frontend_details/Models.swift \
+  wandr_frontend/Wandr_frontend_details/DiscoveryModels.swift \
+  wandr_frontend/Wandr_frontend_details/DemoData.swift \
+  wandr_frontend/Tests/NativeAPITests.swift -o /tmp/wandr-native-api-tests
+/tmp/wandr-native-api-tests /tmp/wandr-native-fixtures
+swiftc -module-cache-path /tmp/wandr-swift-cache \
+  wandr_frontend/Wandr_frontend_details/Models.swift \
+  wandr_frontend/Wandr_frontend_details/DiscoveryModels.swift \
+  wandr_frontend/Wandr_frontend_details/DemoData.swift \
+  wandr_frontend/Wandr_frontend_details/AppStore.swift \
+  wandr_frontend/Tests/NativeNetworkTests.swift -o /tmp/wandr-native-network-tests
+/tmp/wandr-native-network-tests
+```
+
+These tests check real API response decoding, complete worldwide cluster coverage, dateline queries, posts/comments, notification counts, country/destination checklists, secret redaction, query encoding, bearer authentication, HTTP errors, and offline social persistence. Network tests intercept requests in-process.
 
 The 50 backend tests cover authentication, privacy, ranking conflicts/concurrency, position-derived score bands, public feeds, likes/comments/shares, notification ownership/read state, migration backfill, patch awards without GPS, catalog/checklist filters, complete map coverage and clustering, dateline bounds, demo isolation, and serving browser assets. Swift core tests cover 5,151 insertion positions, score recalculation, undo, category isolation, edits, wishlist, patches, and persistence.
 

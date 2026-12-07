@@ -32,6 +32,8 @@ struct Place: Codable, Identifiable, Hashable {
     var description: String?
     var latitude: Double
     var longitude: Double
+    var catalogKey: String? = nil
+    var countryCode: String? = nil
     var categoryTitle: String { category == "city" ? "City" : "Place" }
     var kind: String { (subtype ?? category).replacingOccurrences(of: "_", with: " ").capitalized }
     var symbol: String {
@@ -58,6 +60,8 @@ struct TravelVisit: Codable, Identifiable, Equatable {
     var audience: String
     var verifiedCheckin: Bool
     var score: Double? = nil
+    var destination: Place? = nil
+    var postId: Int? = nil
 }
 
 struct TravelPatch: Codable, Identifiable {
@@ -71,6 +75,15 @@ struct TravelPatch: Codable, Identifiable {
     var progress: Int
     var completed: Bool
     var awarded: Bool
+    var series: String? = nil
+    var difficulty: String? = nil
+    var symbol: String? = nil
+    var locked: Bool? = nil
+    var requirements: PatchRequirements? = nil
+    var matchedMembers: [String]? = nil
+    var destinations: [Place]? = nil
+    var countries: [PatchCountry]? = nil
+    var emblem: String { locked == true ? "questionmark" : symbol ?? "star" }
     var destinationId: Int? { ruleType == "destination" ? Int(ruleValue ?? "") : nil }
 }
 
@@ -83,6 +96,8 @@ struct TravelState: Codable {
     var following: [Int]
     var activity: [TravelVisit]
     var patches: [TravelPatch]
+    var unreadNotifications: Int? = nil
+    var demoSocial: DemoSocial? = nil
 
     func peers(for place: Place, sentiment: Sentiment) -> [TravelVisit] {
         visits.filter { visit in

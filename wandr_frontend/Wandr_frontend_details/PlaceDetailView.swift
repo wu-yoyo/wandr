@@ -12,6 +12,7 @@ struct PlaceDetailView: View {
     @State private var editor: EditorRoute?
     @State private var person: Traveler?
     @State private var selectedReview: TravelVisit?
+    @State private var selectedPost: PostRoute?
     @State private var patch: TravelPatch?
     @State private var confirmDelete = false
     @State private var error: String?
@@ -50,10 +51,18 @@ struct PlaceDetailView: View {
                                 Spacer()
                                 Text(visit.visitedAt ?? "").font(.caption).foregroundStyle(WandrStyle.muted)
                             }
-                            HStack { SentimentPill(sentiment: visit.sentiment); Spacer(); if let rank = visit.rankPosition { Text("#\(rank) in \(visit.sentiment.groupTitle.lowercased())").font(.caption) } }
+                            HStack {
+                                SentimentPill(sentiment: visit.sentiment)
+                                Spacer()
+                                if let score = store.state?.score(for: visit) { Text(String(format: "%.1f", score)).font(.title2.bold()).foregroundStyle(WandrStyle.green) }
+                            }
+                            if let rank = visit.rankPosition { Text("#\(rank) in \(visit.sentiment.groupTitle.lowercased())").font(.caption) }
                             if let notes = visit.notes, !notes.isEmpty { Text(notes).font(.subheadline) }
                             Label(visit.audience == "private" ? "Only you can see this visit" : visit.audience == "public" ? "Public · visible to everyone" : "Shared with your followers", systemImage: visit.audience == "private" ? "lock" : "person.2").font(.caption).foregroundStyle(WandrStyle.muted)
                             Button("Edit rating or rank again") { editor = EditorRoute(mode: "edit") }.buttonStyle(SecondaryButton())
+                            if let id = visit.postId, visit.audience != "private" {
+                                Button("View post & comments") { selectedPost = PostRoute(id: id) }.buttonStyle(SecondaryButton())
+                            }
                             if let earned = store.state?.patches.first(where: { $0.destinationId == place.id && $0.awarded }) {
                                 Button { patch = earned } label: { Label("View your patch", systemImage: "seal").frame(maxWidth: .infinity) }
                             }
@@ -89,6 +98,7 @@ struct PlaceDetailView: View {
                 }
                 .sheet(item: $person) { TravelerProfileView(traveler: $0) }
                 .sheet(item: $selectedReview) { SharedReviewView(visit: $0) }
+                .sheet(item: $selectedPost) { PostDetailView(postID: $0.id) }
                 .sheet(item: $patch) { PatchDetailView(patch: $0) }
                 .confirmationDialog("Remove this visit and rating? Your other rankings will update. Earned patches stay in your collection.", isPresented: $confirmDelete, titleVisibility: .visible) {
                     Button("Remove visit", role: .destructive) { Task { do { try await store.deleteVisit(place) } catch { self.error = error.localizedDescription } } }

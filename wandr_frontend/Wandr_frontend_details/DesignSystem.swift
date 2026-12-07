@@ -39,6 +39,7 @@ struct ScreenHeading: View {
                 Text(title).font(.system(size: 32, weight: .medium, design: .rounded)).foregroundStyle(WandrStyle.ink)
             }
             Spacer()
+            InboxButton()
             Button(action: settings) { Image(systemName: "gearshape").font(.title3).padding(13).background(WandrStyle.green.opacity(0.07), in: Circle()) }
                 .accessibilityLabel("Settings")
         }.padding(.top, 14)

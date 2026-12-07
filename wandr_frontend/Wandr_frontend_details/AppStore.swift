@@ -35,18 +35,16 @@ private enum CredentialStore {
 
 struct TravelAPI {
     var credentials: Credentials
-    func request(_ path: String, method: String = "GET", body: Data? = nil) async throws -> Data {
-        guard let root = URL(string: credentials.server), let scheme = root.scheme,
-              ["https", "http"].contains(scheme), root.host != nil else {
-            throw TravelError.message("Enter a valid server URL, including https:// or http://.")
-        }
-        var request = URLRequest(url: root.appendingPathComponent(path))
+    var session: URLSession = .shared
+    func request(_ path: String, method: String = "GET", body: Data? = nil, query: [String: String] = [:]) async throws -> Data {
+        var request = URLRequest(url: try APIURL.make(server: credentials.server, path: path, query: query))
         request.httpMethod = method
         request.timeoutInterval = 20
+        request.cachePolicy = .reloadIgnoringLocalCacheData
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         if !credentials.token.isEmpty { request.setValue("Bearer \(credentials.token)", forHTTPHeaderField: "Authorization") }
         request.httpBody = body
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let (data, response) = try await session.data(for: request)
         guard let response = response as? HTTPURLResponse else { throw TravelError.message("The server didn’t respond.") }
         guard (200...299).contains(response.statusCode) else {
             struct Failure: Decodable { var error: String }
@@ -65,6 +63,10 @@ struct TravelAPI {
     @Published var error: String?
     @Published var tab = 0
     @Published var exploreFollowing = false
+    @Published private(set) var unreadCount = 0
+    @Published private(set) var sessionID = UUID()
+    @Published private(set) var catalogCache: [Int: Place] = [:]
+    @Published private(set) var posts: [Int: TravelPost] = [:]
     private var credentials: Credentials?
     var signedIn: Bool { credentials != nil || isDemo }
     var server: String { credentials?.server ?? "http://127.0.0.1:5000" }
@@ -85,6 +87,7 @@ struct TravelAPI {
             snapshot.normalizeAllRankings()
             snapshot.updatePatches()
             try persistDemo(snapshot)
+            resetSessionCaches()
             state = snapshot; isDemo = true; error = nil; tab = 0
         } catch { self.error = "Couldn’t load your demo progress: \(error.localizedDescription)" }
     }
@@ -96,7 +99,7 @@ struct TravelAPI {
     }
 
     func resetDemo() {
-        do { try persistDemo(DemoData.make()) } catch { self.error = error.localizedDescription }
+        do { try persistDemo(DemoData.make()); resetSessionCaches() } catch { self.error = error.localizedDescription }
     }
 
     func signIn(server: String, username: String, password: String, name: String, register: Bool) async throws {
@@ -110,7 +113,9 @@ struct TravelAPI {
         let session = Credentials(server: api.credentials.server, token: result.token)
         let next = try await TravelAPI(credentials: session).sync()
         try CredentialStore.write(session)
+        resetSessionCaches()
         credentials = session; state = next; isDemo = false; error = nil; tab = 0
+        unreadCount = next.unreadNotifications ?? 0
     }
 
     func signOut() async {
@@ -120,6 +125,7 @@ struct TravelAPI {
             // Local sign-out must also work offline or after a session expires.
             if !isDemo, let credentials { _ = try? await TravelAPI(credentials: credentials).request("auth/logout", method: "POST") }
             if !isDemo { try CredentialStore.write(nil); credentials = nil }
+            resetSessionCaches()
             state = nil; isDemo = false; error = nil
         } catch { self.error = error.localizedDescription }
     }
@@ -130,7 +136,7 @@ struct TravelAPI {
         do {
             let next = try await TravelAPI(credentials: credentials).sync()
             guard self.credentials?.token == credentials.token, !isDemo else { return }
-            state = next; error = nil
+            state = next; unreadCount = next.unreadNotifications ?? 0; error = nil
         } catch {
             guard self.credentials?.token == credentials.token, !isDemo else { return }
             self.error = error.localizedDescription
@@ -174,10 +180,9 @@ struct TravelAPI {
         } catch { self.error = error.localizedDescription }
     }
 
-    func discoverPeople() async throws -> [Traveler] {
-        if isDemo { return DemoData.make().people.filter { $0.id != state?.currentUser.id } }
-        guard let credentials else { return [] }
-        return try JSONDecoder.travel.decode([Traveler].self, from: await TravelAPI(credentials: credentials).request("people"))
+    func discoverPeople(query: String = "") async throws -> [Traveler] {
+        if isDemo { return DemoData.make().people.filter { $0.id != state?.currentUser.id && (query.isEmpty || "\($0.name) \($0.username)".localizedCaseInsensitiveContains(query)) } }
+        return try await fetch("people", query: ["q": query])
     }
 
     func toggleFollow(_ traveler: Traveler) async {
@@ -197,7 +202,161 @@ struct TravelAPI {
         guard let state else { return [] }
         return state.activity.filter { state.following.contains($0.userId) && ["public", "friends"].contains($0.audience) }
     }
-    func place(_ id: Int) -> Place? { state?.destinations.first { $0.id == id } }
+    func place(_ id: Int) -> Place? { state?.destinations.first { $0.id == id } ?? catalogCache[id] }
     func visit(_ id: Int) -> TravelVisit? { state?.visits.first { $0.destinationId == id } }
     func traveler(_ id: Int) -> Traveler? { state?.people.first { $0.id == id } }
+}
+
+extension AppStore {
+    private func resetSessionCaches() {
+        sessionID = UUID(); catalogCache = [:]; posts = [:]; unreadCount = 0
+    }
+
+    func fetch<T: Decodable>(_ path: String, query: [String: String] = [:], method: String = "GET", body: Data? = nil) async throws -> T {
+        let session = sessionID
+        guard !isDemo, let credentials else { throw TravelError.message("Sign in to connect with other travelers.") }
+        let data = try await TravelAPI(credentials: credentials).request(path, method: method, body: body, query: query)
+        try Task.checkCancellation()
+        guard session == sessionID else { throw CancellationError() }
+        return try JSONDecoder.travel.decode(T.self, from: data)
+    }
+
+    private func cache(_ places: [Place]) {
+        for place in places { catalogCache[place.id] = place }
+    }
+    private func cache(_ values: [TravelPost]) {
+        for post in values {
+            posts[post.id] = post
+            if let place = post.visit.destination { catalogCache[place.id] = place }
+        }
+    }
+
+    func destination(_ id: Int) async throws -> Place {
+        if let cached = place(id) { return cached }
+        let value: Place = try await fetch("destinations/\(id)")
+        cache([value]); return value
+    }
+
+    func destinations(query: String, category: String, area: DiscoveryArea?, page: Int = 1, following: Bool = false, patchID: Int? = nil) async throws -> CatalogPage {
+        if isDemo {
+            let friendIDs = Set(visibleActivity.map(\.destinationId))
+            let values = (state?.destinations ?? []).filter {
+                (query.isEmpty || "\($0.name) \($0.country) \($0.kind)".localizedCaseInsensitiveContains(query)) &&
+                (category.isEmpty || $0.category == category) && (!following || friendIDs.contains($0.id)) && (area == nil || area!.contains($0))
+            }
+            return CatalogPage(destinations: values, page: 1, total: values.count, hasMore: false)
+        }
+        var params = ["q": query, "category": category, "page": String(page), "per_page": "40", "sort": "prominence", "map": "true", "zoom": String(area?.zoom ?? 2)]
+        if let area { params["bbox"] = area.bbox }
+        if following { params["following"] = "true" }
+        let path = patchID.map { "patches/\($0)/destinations" } ?? (following ? "following/destinations" : "destinations")
+        let value: CatalogPage = try await fetch(path, query: params)
+        cache(value.destinations); return value
+    }
+
+    private func demoPosts() -> [TravelPost] {
+        guard let state else { return [] }
+        let social = state.demoSocial ?? DemoSocial()
+        return (state.activity + state.visits).filter {
+            $0.audience == "public" || ($0.audience == "friends" && (state.following.contains($0.userId) || $0.userId == state.currentUser.id))
+        }.compactMap { visit in
+            guard let author = state.people.first(where: { $0.id == visit.userId }) ?? (visit.userId == state.currentUser.id ? state.currentUser : nil), let place = place(visit.destinationId) else { return nil }
+            // IDs are stable even if fixture visit IDs overlap between travelers.
+            let id = visit.userId * 1_000_000 + visit.id
+            var authorState = state
+            if visit.userId != state.currentUser.id {
+                authorState.currentUser = author
+                authorState.visits = state.activity.filter { $0.userId == author.id }
+            }
+            var rated = visit; rated.destination = place; rated.score = authorState.score(for: visit); rated.postId = id
+            return TravelPost(id: id, author: author, visit: rated, createdAt: visit.visitedAt ?? "", updatedAt: visit.visitedAt ?? "", likeCount: social.likedPosts.contains(id) ? 1 : 0, commentCount: social.comments.filter { $0.postId == id }.count, shareCount: 0, liked: social.likedPosts.contains(id))
+        }.sorted { $0.updatedAt > $1.updatedAt }
+    }
+
+    func feed(scope: String = "all", reviews: Bool = false, page: Int = 1, personID: Int? = nil) async throws -> PostPage {
+        let value: PostPage
+        if isDemo {
+            let values = demoPosts().filter {
+                (personID == nil || $0.author.id == personID) && (scope != "following" || state?.following.contains($0.author.id) == true) && (!reviews || !($0.visit.notes ?? "").isEmpty)
+            }
+            value = PostPage(posts: values, total: values.count, page: 1, hasMore: false)
+        } else {
+            value = try await fetch(personID.map { "people/\($0)/posts" } ?? "feed", query: ["scope": scope, "reviews": reviews ? "true" : "false", "page": String(page)])
+        }
+        cache(value.posts); return value
+    }
+
+    func post(_ id: Int) async throws -> TravelPost {
+        let value: TravelPost
+        if isDemo {
+            guard let found = demoPosts().first(where: { $0.id == id }) else { throw TravelError.message("This post is no longer shared.") }
+            value = found
+        } else { value = try await fetch("posts/\(id)") }
+        cache([value]); return value
+    }
+
+    func like(_ post: TravelPost) async throws {
+        if isDemo, var next = state {
+            var social = next.demoSocial ?? DemoSocial()
+            if post.liked { social.likedPosts.removeAll { $0 == post.id } } else if !social.likedPosts.contains(post.id) { social.likedPosts.append(post.id) }
+            next.demoSocial = social; try persistDemo(next)
+            _ = try await self.post(post.id)
+        } else {
+            let value: TravelPost = try await fetch("posts/\(post.id)/like", method: post.liked ? "DELETE" : "PUT")
+            cache([value])
+        }
+    }
+
+    func comments(_ id: Int, page: Int = 1) async throws -> CommentPage {
+        if isDemo { return CommentPage(comments: state?.demoSocial?.comments.filter { $0.postId == id } ?? [], page: 1, hasMore: false) }
+        return try await fetch("posts/\(id)/comments", query: ["page": String(page)])
+    }
+    func addComment(_ text: String, to id: Int) async throws {
+        if isDemo, var next = state {
+            var social = next.demoSocial ?? DemoSocial()
+            social.comments.append(PostComment(id: (social.comments.map(\.id).max() ?? 0) + 1, author: next.currentUser, text: text, createdAt: ISO8601DateFormatter().string(from: Date()), postId: id))
+            next.demoSocial = social; try persistDemo(next)
+        } else {
+            let _: PostComment = try await fetch("posts/\(id)/comments", method: "POST", body: JSONEncoder().encode(["text": text]))
+        }
+        _ = try await post(id)
+    }
+    func deleteComment(_ comment: PostComment, from id: Int) async throws {
+        let session = sessionID
+        if isDemo, var next = state {
+            next.demoSocial?.comments.removeAll { $0.id == comment.id }; try persistDemo(next)
+        } else {
+            guard let credentials else { return }
+            _ = try await TravelAPI(credentials: credentials).request("posts/\(id)/comments/\(comment.id)", method: "DELETE")
+        }
+        guard session == sessionID else { throw CancellationError() }
+        _ = try await post(id)
+    }
+    func share(_ id: Int, with person: Traveler) async throws {
+        struct Result: Decodable { var shared: Bool }
+        let _: Result = try await fetch("posts/\(id)/shares", method: "POST", body: JSONEncoder().encode(["recipient_id": person.id]))
+        _ = try await post(id)
+    }
+    func shareURL(_ id: Int) -> URL? { try? APIURL.make(server: server, path: "", query: ["post": String(id)]) }
+
+    func notifications(page: Int = 1) async throws -> NotificationPage {
+        if isDemo { return NotificationPage(notifications: [], unreadCount: 0, page: 1, hasMore: false, latestId: 0) }
+        let value: NotificationPage = try await fetch("notifications", query: ["page": String(page)])
+        unreadCount = value.unreadCount; return value
+    }
+    func pollNotifications() async {
+        guard signedIn, !isDemo, state != nil else { return }
+        _ = try? await notifications()
+    }
+    func markRead(through id: Int) async throws {
+        guard !isDemo else { return }
+        struct Result: Decodable { var unreadCount: Int }
+        let value: Result = try await fetch("notifications/read", method: "PUT", body: JSONEncoder().encode(["through_id": id]))
+        unreadCount = value.unreadCount
+    }
+    func patchDetail(_ patch: TravelPatch) async throws -> TravelPatch {
+        if isDemo { return state?.patches.first { $0.id == patch.id } ?? patch }
+        let value: TravelPatch = try await fetch("patches/\(patch.id)")
+        cache(value.destinations ?? []); return value
+    }
 }
